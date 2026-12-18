@@ -6,9 +6,13 @@
 ![status](https://img.shields.io/badge/status-beta-orange)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-An agent skill that makes coding agents build and review Indian fintech software the way RBI expects.
+An agent skill that teaches coding agents the Indian fintech rulebook: RBI, NPCI, DPDP, CERT-In and UIDAI.
 
-It warns while you code, proposes the compliant way, and writes a **compliance check report**: top fixes required, what's good, what's bad, and what a human must verify. Every item is cited to the paragraph and labelled binding, guidance, voluntary, upcoming or watch.
+Most agents already write sound code. What they get wrong is the rule: which direction is in force, which paragraph, and whether it binds you today. This skill fills that gap for NBFCs, banks, digital lenders and the teams that build for them.
+
+- **Guard.** Warns while you code, for example when a loan app asks for contacts or a borrower-data bucket sits outside India, and proposes the compliant fix.
+- **Design.** Shapes AI agents, chatbots and data flows before you build them: human approval for money moves, numbers from systems of record, India-hosted data.
+- **Review.** Writes a compliance check report: top fixes, what's good, what's bad, and what a human must verify. Every item cites the paragraph and says whether it is binding, guidance, voluntary, upcoming or watch.
 
 > **Beta: a beginner's release.** Built in the open by one engineer who works in fintech, and not yet reviewed by a compliance professional. If a rule, paragraph or date is wrong, [open an issue](https://github.com/PRasync/india-fintech-guardrails/issues/new/choose); corrections are credited in the changelog. Engineering guidance, not legal advice.
 

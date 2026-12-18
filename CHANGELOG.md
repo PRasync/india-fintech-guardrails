@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — 2026-12-15 · beta
+## 0.3.0 — 2026-12-18 · beta
 
 First public release. A beginner's release: one engineer's work, built in the open, not yet reviewed by a compliance professional. Corrections are welcome and credited.
 

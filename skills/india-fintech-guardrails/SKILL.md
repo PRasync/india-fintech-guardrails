@@ -1,6 +1,6 @@
 ---
 name: india-fintech-guardrails
-description: Guardrails that apply RBI, NPCI, DPDP, CERT-In and UIDAI rules to Indian fintech code for digital lending, NBFC and bank systems, borrower data, audit logs, and AI or agent features. Use whenever code, a design or a PR touches Indian loans, NBFCs, banks, LSPs, KYC, Aadhaar, UPI, credit decisions, collections, or chatbots and agents in a financial product, even if nobody says RBI. Warns while coding, proposes compliant fixes, and writes a compliance report of top fixes, good and bad, cited to the para.
+description: Applies RBI, NPCI, DPDP, CERT-In and UIDAI rules to Indian fintech code, designs and PRs. Use whenever work touches Indian loans, NBFCs, banks, LSPs, KYC, Aadhaar, PAN, UPI, credit decisions, KFS, collections, borrower data, data localisation, audit logs, or AI chatbots and agents in a financial product, even if nobody says RBI. Warns while coding, proposes compliant fixes, and writes a compliance report cited to the paragraph and marked binding or guidance.
 license: MIT
 compatibility: Works in any agent that reads SKILL.md (Claude Code, Claude.ai, Codex, GitHub Copilot, Gemini CLI, Kiro, OpenCode, Cursor). The scanner and report need Python 3.10+ with the standard library only; no network access.
 metadata:
