@@ -72,7 +72,7 @@ Each rule is one file in [`rules/`](rules/), with its requirement, fix and citat
 ## How it is tested
 
 - **Blind-tested** with and without the skill on the same model and prompts, graded by a separate model that did not know which answer was which. The skill helps most with citing the right rule. It does not make code compliant on its own.
-- **Tests** on Python 3.9 and 3.12: a planted-bad loan app, a well-built one, and a regression test for every false positive and miss found so far.
+- **Tests** on Python 3.10 and 3.13: a planted-bad loan app, a well-built one, and a regression test for every false positive and miss found so far.
 - **Security**: Cisco Skill Scanner (strict, static and behavioral) reports **SAFE, 0 findings**. gitleaks runs on every push. No credential-shaped strings are stored in the repo; tests assemble them at run time.
 
 ## Kept current

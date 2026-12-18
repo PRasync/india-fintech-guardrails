@@ -4,6 +4,8 @@
 
 First public release. A beginner's release: one engineer's work, built in the open, not yet reviewed by a compliance professional. Corrections are welcome and credited.
 
+**Python 3.10+.** CI runs on Python 3.10 and 3.13. GitHub's current runners no longer offer 3.9, so 3.9 is no longer tested or claimed.
+
 **Review mode checks "good" hits.** Agent testing showed a review repeating two scanner "good" hits for controls the code never uses. The agent now traces every good hit to the live path and flips it to a bad finding if it is not wired. A regression test was added.
 
 **One file per rule.** Every rule now lives in `rules/<ID>.md`, with its citations in frontmatter and its requirement, fix and (for every BLOCKER) incorrect and correct code in the body. `tools/build.py` generates everything else from those files and `catalog/`: the scanner catalog, each reference file's rules table and full rule details, the source register, a compiled `AGENTS.md` for tools without skill support, `metadata.json`, and every version field. CI fails if a generated file is stale. The catalog the scanner uses is unchanged: same 57 rules, 40 detectors and signals.

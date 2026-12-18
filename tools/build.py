@@ -20,7 +20,7 @@ Usage:
   python3 tools/build.py           write everything
   python3 tools/build.py --check   write nothing; exit 1 if any generated file is stale
 
-Needs Python 3.9+ and PyYAML (pip install pyyaml), at build time only.
+Needs Python 3.10+ and PyYAML (pip install pyyaml), at build time only.
 The skill's own scripts stay standard-library.
 """
 import json

@@ -3,7 +3,7 @@
 
 Heuristic static scan of a repository against the rule catalog in rules.json.
 It finds *candidates*. A human or the agent must confirm each one before it is
-called a violation. Standard library only (Python 3.9+).
+called a violation. Standard library only (Python 3.10+).
 
 Usage:
   python3 scan.py <repo> [--profile .fintech-guardrails.json] [--out guardrails-findings.json]
