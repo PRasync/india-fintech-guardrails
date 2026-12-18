@@ -1,0 +1,23 @@
+{
+  "about": "Official pages tools/regwatch.py reads. RSS items older than max_age_days are ignored. HTML pages are read as lists of links; their first run should be --seed so old items are recorded, not opened.",
+  "max_age_days": 14,
+  "feeds": [
+    {"id": "rbi-notifications", "issuer": "RBI", "kind": "rss", "url": "https://www.rbi.org.in/notifications_rss.xml", "checked": "2026-12-14"},
+    {"id": "rbi-press-releases", "issuer": "RBI", "kind": "rss", "url": "https://www.rbi.org.in/pressreleases_rss.xml", "checked": null},
+    {"id": "npci-upi-circulars", "issuer": "NPCI", "kind": "html", "url": "https://www.npci.org.in/what-we-do/upi/circular", "checked": null},
+    {"id": "uidai-circulars", "issuer": "UIDAI", "kind": "html", "url": "https://uidai.gov.in/en/about-uidai/legal-framework/circulars.html", "checked": null},
+    {"id": "meity-dpdp", "issuer": "MeitY", "kind": "html", "url": "https://www.meity.gov.in/data-protection-framework", "checked": null},
+    {"id": "cert-in-advisories", "issuer": "CERT-In", "kind": "html", "url": "https://www.cert-in.org.in/", "checked": null}
+  ],
+  "topics": [
+    {"area": "Digital lending (DL-*)", "terms": ["digital lending", "credit facilities", "lending service provider", "key fact statement", "default loss guarantee", "penal charges", "recovery agent", "fair practices code", "co-lending"]},
+    {"area": "Data and privacy (DP-*)", "terms": ["data protection", "DPDP", "personal data", "payment system data", "data locali[sz]ation", "Aadhaar", "data vault"]},
+    {"area": "Cyber security (CY-*)", "terms": ["cyber", "information technology", "IT governance", "outsourcing", "authentication", "additional factor", "fraud risk", "cloud services", "incident report"]},
+    {"area": "Audit and logging (AU-*)", "terms": ["audit trail", "CERT-In", "log retention", "time synchroni[sz]ation"]},
+    {"area": "AI models and agents (AI-*)", "terms": ["model risk", "artificial intelligence", "\\bAI\\b", "machine learning", "FREE-AI", "algorithmic", "generative"]},
+    {"area": "NPCI and UPI (NP-*)", "terms": ["\\bUPI\\b", "\\bAPI\\b", "AutoPay", "e-mandate", "agentic", "agent payments"]},
+    {"area": "KYC (DL-*, DP-*)", "terms": ["\\bKYC\\b", "Know Your Customer", "V-CIP", "CKYC"]}
+  ],
+  "out_of_scope": ["Co-operative Bank", "Cooperative Bank", "Regional Rural Bank", "Urban Co-operative", "Rural Co-operative"],
+  "in_scope_override": ["Commercial Bank", "Non-Banking", "NBFC", "All Regulated Entities", "Regulated Entities"]
+}

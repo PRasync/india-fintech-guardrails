@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "india-fintech-guardrails",
+  "description": "RBI, NPCI, DPDP, CERT-In and UIDAI guardrails for coding agents building Indian fintech software.",
+  "owner": {
+    "name": "Prasanna R",
+    "url": "https://github.com/PRasync"
+  },
+  "plugins": [
+    {
+      "name": "india-fintech-guardrails",
+      "source": "./",
+      "description": "Warns while you code, proposes compliant alternatives, and writes a cited compliance check report for Indian lending, banking and AI features.",
+      "version": "0.3.0",
+      "author": {
+        "name": "Prasanna R",
+        "url": "https://github.com/PRasync"
+      },
+      "homepage": "https://github.com/PRasync/india-fintech-guardrails",
+      "repository": "https://github.com/PRasync/india-fintech-guardrails",
+      "license": "MIT",
+      "keywords": [
+        "fintech",
+        "india",
+        "rbi",
+        "npci",
+        "dpdp",
+        "compliance",
+        "digital-lending",
+        "nbfc",
+        "ai-governance"
+      ],
+      "category": "security",
+      "skills": [
+        "./skills/india-fintech-guardrails"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "lending": {
+    "pattern": "(?i)\\b(loans?|disburs\\w*|emi|borrowers?|repayments?|sanction(ed)?\\s+letter|lending|loan_?id|credit_?limit)\\b",
+    "min_files": 2,
+    "profile_products": [
+      "digital_lending"
+    ]
+  },
+  "llm": {
+    "pattern": "(@modelcontextprotocol/sdk|\\bMcpClient\\w*|\\bLLM (turn|call|response|gateway|provider)s?\\b|\\bllm[_\\-]?(client|provider|gateway)\\b|chat/completions|api\\.openai\\.com|api\\.anthropic\\.com|generativelanguage\\.googleapis\\.com|api\\.mistral\\.ai|api\\.cohere\\.(ai|com)|api\\.groq\\.com|openrouter\\.ai|from\\s+openai\\s+import|import\\s+openai\\b|from\\s+anthropic\\s+import|import\\s+anthropic\\b|['\\\"]openai['\\\"]\\)|@anthropic-ai/sdk|google\\.generativeai|@google/genai|langchain_openai|langchain_anthropic|Azure\\.AI\\.OpenAI|OpenAIClient|ChatCompletion|Anthropic\\.SDK|Microsoft\\.SemanticKernel|bedrock-runtime|BedrockRuntime|ollama)",
+    "min_files": 1,
+    "profile_products": [
+      "ai"
+    ]
+  },
+  "agent": {
+    "pattern": "(@tool\\b|bind_tools|tool_use|tools\\s*=\\s*\\[|function_call|AIFunction|KernelFunction|create_react_agent|AgentExecutor|StructuredTool|McpServer|McpClient\\w*|@mcp\\.tool|tool_choice|tool_calls|toolCalls|tools/call)",
+    "min_files": 1
+  },
+  "upi": {
+    "pattern": "(?i)\\b(upi|vpa|ReqPay|ReqBalEnq|ReqChkTxn|npci)\\b",
+    "min_files": 2,
+    "profile_products": [
+      "upi_psp"
+    ]
+  },
+  "aadhaar": {
+    "pattern": "(?i)aadha+r",
+    "min_files": 1,
+    "profile_products": [
+      "aadhaar"
+    ]
+  },
+  "payments": {
+    "pattern": "(?i)\\b(payment_?gateway|razorpay|cashfree|payu|juspay|upi|nach|e-?mandate|card_?number|transaction_?id|payout)\\b",
+    "min_files": 2,
+    "profile_products": [
+      "payments",
+      "upi_psp"
+    ]
+  }
+}

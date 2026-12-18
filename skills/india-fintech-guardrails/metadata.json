@@ -1,0 +1,48 @@
+{
+  "name": "india-fintech-guardrails",
+  "version": "0.3.0",
+  "release_label": "beta",
+  "organization": "Prasanna R",
+  "repository": "https://github.com/PRasync/india-fintech-guardrails",
+  "rules_verified": "2026-12-12",
+  "abstract": "Guardrails that make coding agents build and review Indian fintech software the way RBI expects. Rules from RBI directions and guidance, NPCI, the DPDP Act and Rules, CERT-In and UIDAI, each cited to the paragraph and labelled binding, guidance, voluntary, upcoming or watch. Covers digital lending, data and privacy, cyber security, audit logging, AI models and agents, and UPI.",
+  "counts": {
+    "rules": 57,
+    "detectors": 40,
+    "sources": 17,
+    "by_severity": {
+      "BLOCKER": 8,
+      "HIGH": 26,
+      "MEDIUM": 21,
+      "LOW": 1,
+      "INFO": 1
+    },
+    "by_area": {
+      "lending": 15,
+      "data": 8,
+      "cyber": 13,
+      "audit": 3,
+      "ai": 16,
+      "npci": 2
+    },
+    "with_examples": 8
+  },
+  "references": [
+    "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12898",
+    "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+    "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=130",
+    "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
+    "https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+    "https://www.cert-in.org.in/",
+    "https://www.npci.org.in/",
+    "https://www.npci.org.in/what-we-do/upi/circular",
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12941",
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12943",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13592",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13643",
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782",
+    "https://www.uidai.gov.in/images/FAQs_Aadhaar_Data_Vault_03112025_v10.pdf"
+  ]
+}

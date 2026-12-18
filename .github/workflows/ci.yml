@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install pyyaml
+      - name: Generated files are current (rules.json, tables, AGENTS.md, versions)
+        run: python tools/build.py --check
+      - name: Lint skill (layout, frontmatter, catalog, script safety)
+        run: python tools/check_skill.py
+      - name: Tests
+        run: python -m unittest discover -s tests -v

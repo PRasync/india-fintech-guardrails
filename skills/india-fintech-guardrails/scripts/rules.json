@@ -1,0 +1,2473 @@
+{
+  "catalog": "india-fintech-guardrails",
+  "version": "0.3.0",
+  "verified": "2026-12-12",
+  "severity_order": [
+    "BLOCKER",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "INFO"
+  ],
+  "status_meaning": {
+    "binding": "In force. Directions, circulars or statute.",
+    "guidance": "RBI supervisory guidance. Expect examiners to check it.",
+    "voluntary": "Best practice published by RBI. Not mandatory.",
+    "upcoming": "Notified but not yet in force. See effective date.",
+    "watch": "Reported or proposed. Not yet issued."
+  },
+  "sources": {
+    "NBFC-CF": {
+      "name": "Reserve Bank of India (Non-Banking Financial Companies – Credit Facilities) Directions, 2025 — Chapter III Digital Lending",
+      "short": "NBFC Credit Facilities Dir. 2025",
+      "ref": "RBI/DOR/2025-26/347; DOR.CRE.REC.No.266/07-01-008/2025-26",
+      "date": "2025-11-28",
+      "updated": "2026-07-15",
+      "status": "binding",
+      "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+      "verified": "2026-12-12"
+    },
+    "CB-CF": {
+      "name": "Reserve Bank of India (Commercial Banks – Credit Facilities) Directions, 2025 — Chapter III Digital Lending Guidelines",
+      "short": "Bank Credit Facilities Dir. 2025",
+      "ref": "RBI/DOR/2025-26/154; DOR.CRE.REC.73/07-01-001/2025-26",
+      "date": "2025-11-28",
+      "updated": "2026-10-01",
+      "status": "binding",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13156",
+      "verified": "2026-12-12"
+    },
+    "NBFC-CY": {
+      "name": "Reserve Bank of India (Non-Banking Financial Companies – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      "short": "NBFC Cyber Dir. 2026",
+      "ref": "RBI/DoS/2026-27/461; DoS.CO.CSITEG.55/31.01.015/2026-27",
+      "date": "2026-07-31",
+      "updated": null,
+      "status": "binding",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13592",
+      "verified": "2026-12-12"
+    },
+    "CB-CY": {
+      "name": "Reserve Bank of India (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      "short": "Bank Cyber Dir. 2026",
+      "ref": "RBI/DoS/2026-27/410; DoS.CO.CSITEG.4/31.01.015/2026-27",
+      "date": "2026-07-31",
+      "updated": "2026-10-01",
+      "status": "binding",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13643",
+      "verified": "2026-12-12"
+    },
+    "NBFC-OUT": {
+      "name": "Reserve Bank of India (Non-Banking Financial Companies – Managing Risks in Outsourcing) Directions, 2025",
+      "short": "NBFC Outsourcing Dir. 2025",
+      "ref": "RBI/DOR/2025-26/363; DOR.ORG.REC.No.282/21-04-158/2025-26",
+      "date": "2025-11-28",
+      "updated": null,
+      "status": "binding",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12941",
+      "verified": "2026-12-12"
+    },
+    "NBFC-KYC": {
+      "name": "Reserve Bank of India (Non-Banking Financial Companies – Know Your Customer) Directions, 2025",
+      "short": "NBFC KYC Dir. 2025",
+      "ref": "RBI/DOR/2025-26/361; DOR.AML.REC.No.280/14.01.003/2025-26",
+      "date": "2025-11-28",
+      "updated": "2025-12-29",
+      "status": "binding",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12943",
+      "verified": "2026-12-12"
+    },
+    "AUTH": {
+      "name": "Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025",
+      "short": "Payment Authentication Dir. 2025",
+      "ref": "RBI/2025-26/79; CO.DPSS.POLC.No.S668/02-14-015/2025-2026",
+      "date": "2025-09-25",
+      "updated": null,
+      "status": "binding",
+      "effective": "2026-04-01",
+      "url": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12898",
+      "verified": "2026-12-12"
+    },
+    "PSD": {
+      "name": "RBI circular 'Storage of Payment System Data' and FAQs",
+      "short": "Payment Data Storage circular 2018",
+      "ref": "RBI/2017-18/153; DPSS.CO.OD No.2785/06.08.005/2017-2018",
+      "date": "2018-04-06",
+      "updated": null,
+      "status": "binding",
+      "url": "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=130",
+      "verified": "2026-12-12"
+    },
+    "MRM": {
+      "name": "Guidance on Regulatory Principles for Model Risk Management, 2026",
+      "short": "RBI MRM Guidance 2026",
+      "ref": "DoR.ORG.REC.271/26-01-001/2026-27 (Press Release 2026-2027/1635)",
+      "date": "2026-12-03",
+      "updated": null,
+      "status": "guidance",
+      "effective": "2027-04-01",
+      "effective_note": "1 Apr 2027 per RBI press release 2026-2027/1635 of 3 Dec 2026; the Guidance text itself states no date.",
+      "url": "https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
+      "verified": "2026-12-14"
+    },
+    "RAAI": {
+      "name": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+      "short": "RBI RAAI Guidance 2026",
+      "ref": "RBI/2026-27/327; CO.FD.PSD.No.S208/08-13-193/2026-2027",
+      "date": "2026-12-10",
+      "updated": null,
+      "status": "voluntary",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782",
+      "verified": "2026-12-12"
+    },
+    "FREE-AI": {
+      "name": "FREE-AI Committee Report — Framework for Responsible and Ethical Enablement of AI",
+      "short": "FREE-AI Report 2025",
+      "ref": "RBI Report",
+      "date": "2025-08-13",
+      "updated": null,
+      "status": "background",
+      "url": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
+      "verified": "2026-12-12"
+    },
+    "DPDP": {
+      "name": "Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025",
+      "short": "DPDP",
+      "ref": "Act 22 of 2023; DPDP Rules notified 13 Nov 2025",
+      "date": "2025-11-13",
+      "updated": null,
+      "status": "upcoming",
+      "effective": "2027-05-13",
+      "effective_note": "Rules 1, 2, 17-21 in force 13 Nov 2025; Rule 4 (Consent Managers) from 13 Nov 2026; Rules 3, 5-16, 22, 23 from 13 May 2027.",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+      "verified": "2026-12-12"
+    },
+    "CERTIN": {
+      "name": "CERT-In Directions under section 70B(6) of the IT Act, 2000",
+      "short": "CERT-In Directions 2022",
+      "ref": "CERT-In Directions dated 28 Apr 2022",
+      "date": "2022-04-28",
+      "updated": null,
+      "status": "binding",
+      "url": "https://www.cert-in.org.in/",
+      "verified": "2026-12-12"
+    },
+    "UIDAI": {
+      "name": "UIDAI Aadhaar Data Vault circulars (25 Jul 2017; Circular No. 14 of 2025) and ADV FAQs v10",
+      "short": "UIDAI",
+      "ref": "K-11020/205/2017-UIDAI (Auth-I); UIDAI Circular No. 14 of 2025",
+      "date": "2017-07-25",
+      "updated": "2025-11-03",
+      "status": "binding",
+      "url": "https://www.uidai.gov.in/images/FAQs_Aadhaar_Data_Vault_03112025_v10.pdf",
+      "verified": "2026-12-12"
+    },
+    "NPCI-API": {
+      "name": "NPCI circular on UPI API usage (balance enquiry, status check, AutoPay, system-initiated API limits)",
+      "short": "NPCI UPI OC No. 215/2025-26",
+      "ref": "NPCI/UPI/OC No. 215/2025-26 dated 21 May 2025 (addendum OC No. 215A/2025-26)",
+      "date": "2025-05-21",
+      "updated": null,
+      "status": "binding",
+      "effective": "2025-07-31",
+      "url": "https://www.npci.org.in/what-we-do/upi/circular",
+      "verified": "2026-12-14"
+    },
+    "NPCI-UAP": {
+      "name": "NPCI Unified Agent Protocol for agentic UPI payments (reported, not yet formalised)",
+      "short": "NPCI Unified Agent Protocol",
+      "ref": "Press reports, Sep 2026",
+      "date": "2026-09-10",
+      "updated": null,
+      "status": "watch",
+      "url": "https://www.npci.org.in/",
+      "verified": "2026-12-12"
+    },
+    "DERIVED": {
+      "name": "Engineering control derived from the cited RBI cyber and DPDP safeguards",
+      "short": "Derived control",
+      "ref": "See linked rules",
+      "date": null,
+      "updated": null,
+      "status": "binding",
+      "url": "",
+      "verified": "2026-12-12"
+    }
+  },
+  "signals": {
+    "lending": {
+      "pattern": "(?i)\\b(loans?|disburs\\w*|emi|borrowers?|repayments?|sanction(ed)?\\s+letter|lending|loan_?id|credit_?limit)\\b",
+      "min_files": 2,
+      "profile_products": [
+        "digital_lending"
+      ]
+    },
+    "llm": {
+      "pattern": "(@modelcontextprotocol/sdk|\\bMcpClient\\w*|\\bLLM (turn|call|response|gateway|provider)s?\\b|\\bllm[_\\-]?(client|provider|gateway)\\b|chat/completions|api\\.openai\\.com|api\\.anthropic\\.com|generativelanguage\\.googleapis\\.com|api\\.mistral\\.ai|api\\.cohere\\.(ai|com)|api\\.groq\\.com|openrouter\\.ai|from\\s+openai\\s+import|import\\s+openai\\b|from\\s+anthropic\\s+import|import\\s+anthropic\\b|['\\\"]openai['\\\"]\\)|@anthropic-ai/sdk|google\\.generativeai|@google/genai|langchain_openai|langchain_anthropic|Azure\\.AI\\.OpenAI|OpenAIClient|ChatCompletion|Anthropic\\.SDK|Microsoft\\.SemanticKernel|bedrock-runtime|BedrockRuntime|ollama)",
+      "min_files": 1,
+      "profile_products": [
+        "ai"
+      ]
+    },
+    "agent": {
+      "pattern": "(@tool\\b|bind_tools|tool_use|tools\\s*=\\s*\\[|function_call|AIFunction|KernelFunction|create_react_agent|AgentExecutor|StructuredTool|McpServer|McpClient\\w*|@mcp\\.tool|tool_choice|tool_calls|toolCalls|tools/call)",
+      "min_files": 1
+    },
+    "upi": {
+      "pattern": "(?i)\\b(upi|vpa|ReqPay|ReqBalEnq|ReqChkTxn|npci)\\b",
+      "min_files": 2,
+      "profile_products": [
+        "upi_psp"
+      ]
+    },
+    "aadhaar": {
+      "pattern": "(?i)aadha+r",
+      "min_files": 1,
+      "profile_products": [
+        "aadhaar"
+      ]
+    },
+    "payments": {
+      "pattern": "(?i)\\b(payment_?gateway|razorpay|cashfree|payu|juspay|upi|nach|e-?mandate|card_?number|transaction_?id|payout)\\b",
+      "min_files": 2,
+      "profile_products": [
+        "payments",
+        "upi_psp"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "DL-01",
+      "area": "lending",
+      "title": "Need-based data with explicit consent and audit trail",
+      "requirement": "Digital lending apps collect only data needed for the loan, with the borrower's prior, explicit consent, and keep an audit trail of that consent.",
+      "fix": "Record a consent event (purpose, data items, timestamp, channel, version of notice) before each collection. Drop fields the credit decision does not use.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "13(1)",
+          "para_label": "para 13(1)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "13(1)",
+          "para_label": "para 13(1)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-02",
+      "area": "lending",
+      "title": "No access to files, media, contacts, call logs or telephony",
+      "requirement": "Digital lending apps must not access mobile files and media, contact list, call logs or telephony functions. One-time camera, microphone or location access is allowed for onboarding/KYC with explicit consent.",
+      "fix": "Remove the permission and the SDK that needs it. Use one-time camera/location during KYC only, with consent, and release access after.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "13(1)",
+          "para_label": "para 13(1)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "13(1)",
+          "para_label": "para 13(1)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": "The 2022 digital lending crackdown was driven by apps that harvested contacts to harass borrowers."
+    },
+    {
+      "id": "DL-03",
+      "area": "lending",
+      "title": "Borrower consent controls: deny, restrict, retain, revoke, delete",
+      "requirement": "Borrowers can give or deny consent for specific data, restrict sharing with third parties, choose retention, revoke consent, and ask for deletion. The purpose of each consent is disclosed.",
+      "fix": "Build a consent centre: per-purpose toggles, third-party sharing switch, revoke button, deletion request flow, and a purpose label on every consent prompt.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "13(2), 13(3)",
+          "para_label": "paras 13(2), 13(3)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "13(2), 13(3)",
+          "para_label": "paras 13(2), 13(3)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-04",
+      "area": "lending",
+      "title": "Lending data stays on servers in India",
+      "requirement": "Data collected by the RE/LSP/DLA is stored only on servers located in India. If processed abroad, delete it there and bring it back to India within 24 hours.",
+      "fix": "Pin databases, object storage, backups, logs and queues to Indian regions. Route any foreign processing through a delete-and-repatriate job with evidence.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "14(4)",
+          "para_label": "para 14(4)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "14(4)",
+          "para_label": "para 14(4)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-05",
+      "area": "lending",
+      "title": "No biometric data storage unless a statute allows it",
+      "requirement": "Do not store or collect borrower biometric data unless allowed under statutory guidelines.",
+      "fix": "Do not persist face embeddings, fingerprints or templates. Use liveness/face-match as a pass/fail result from a permitted provider and store only the result.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "14(3)",
+          "para_label": "para 14(3)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "14(3)",
+          "para_label": "para 14(3)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-06",
+      "area": "lending",
+      "title": "Public privacy policy naming third parties",
+      "requirement": "A comprehensive privacy policy is public on the RE and LSP websites and names third parties allowed to collect personal data.",
+      "fix": "Publish the policy, link it in-app at consent time, and keep the third-party list in sync with your SDK inventory.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "15",
+          "para_label": "para 15"
+        },
+        {
+          "src": "CB-CF",
+          "para": "15",
+          "para_label": "para 15"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "design",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-07",
+      "area": "lending",
+      "title": "Key Fact Statement before signing; signed docs to verified email/SMS",
+      "requirement": "Show the Key Fact Statement (KFS) before the loan contract. Send digitally signed loan documents, including the KFS, to the borrower's verified email or SMS.",
+      "fix": "Add a KFS step that renders APR, fees and penal charges from the loan system of record. Block e-sign until the KFS is viewed. Send signed PDFs to verified contacts.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "9(1), 9(3)",
+          "para_label": "paras 9(1), 9(3)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "9(1), 9(3)",
+          "para_label": "paras 9(1), 9(3)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-08",
+      "area": "lending",
+      "title": "Direct disbursal and repayment; no pass-through or pool accounts",
+      "requirement": "Disburse to the borrower's bank account (listed exceptions apply). Repayments go straight to the RE's account. No LSP pass-through or pool accounts, and no third-party control of fund flows.",
+      "fix": "Use RE-owned collection accounts and mandates. Remove any flow where an LSP, nodal or escrow account holds borrower money in between.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "10(1)-(3)",
+          "para_label": "paras 10(1)-(3)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "10(1), 10(2)",
+          "para_label": "paras 10(1), 10(2)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-09",
+      "area": "lending",
+      "title": "Cooling-off period exit without penalty",
+      "requirement": "Borrowers can exit during a cooling-off period (at least one day) by paying principal and proportionate APR, without penalty. A disclosed one-time processing fee may be kept.",
+      "fix": "Implement a cooling-off state in the loan lifecycle with a self-serve exit and correct payoff maths. Show the window in the KFS.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "11",
+          "para_label": "para 11"
+        },
+        {
+          "src": "CB-CF",
+          "para": "11",
+          "para_label": "para 11"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-10",
+      "area": "lending",
+      "title": "Grievance officer shown; 30-day escalation path",
+      "requirement": "Display the grievance redressal / nodal officer details on the app and website. Unresolved complaints after 30 days can go to the RBI Complaint Management System.",
+      "fix": "Add a grievance screen with officer name and contacts, ticket tracking, and the RBI CMS link after 30 days.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "12",
+          "para_label": "para 12"
+        },
+        {
+          "src": "CB-CF",
+          "para": "12",
+          "para_label": "para 12"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-11",
+      "area": "lending",
+      "title": "No automatic credit limit increase",
+      "requirement": "Credit limits are not increased automatically. An increase needs an explicit borrower request that is evaluated and recorded.",
+      "fix": "Replace auto-bump jobs with an offer flow: borrower requests, you assess, you store the request and decision.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "8(2)",
+          "para_label": "para 8(2)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "8(2)",
+          "para_label": "para 8(2)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-12",
+      "area": "lending",
+      "title": "Multi-lender LSP: show all matching offers, no dark patterns",
+      "requirement": "An LSP working with several lenders shows all matching offers, names unmatched lenders, and shows lender, amount, tenor, APR, monthly obligation, penal charges and a KFS link. Content is unbiased with no dark patterns.",
+      "fix": "Render a neutral comparison table. No pre-selected lender, no commission-based ranking, no fake urgency.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "7",
+          "para_label": "para 7"
+        },
+        {
+          "src": "CB-CF",
+          "para": "7",
+          "para_label": "para 7"
+        }
+      ],
+      "applies_to": [
+        "lsp",
+        "nbfc",
+        "bank"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "design",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-13",
+      "area": "lending",
+      "title": "Record the borrower profile used for credit assessment",
+      "requirement": "Capture the borrower's economic profile used to assess creditworthiness and keep it for audit.",
+      "fix": "Persist the inputs, model version and decision for each credit assessment in an append-only store.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "8(1)",
+          "para_label": "para 8(1)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-14",
+      "area": "lending",
+      "title": "Report every DLA on CIMS",
+      "requirement": "Every digital lending app is reported to RBI on CIMS in the prescribed format and kept updated. The Chief Compliance Officer certifies the data.",
+      "fix": "Add 'CIMS DLA update' to your release checklist when you launch, rename or retire an app.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "18",
+          "para_label": "para 18"
+        },
+        {
+          "src": "CB-CF",
+          "para": "18(1)",
+          "para_label": "para 18(1)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DL-15",
+      "area": "lending",
+      "title": "Enhanced due diligence on LSPs",
+      "requirement": "Do enhanced due diligence before signing an LSP (tech capability, data privacy, storage, conduct) and review periodically.",
+      "fix": "Keep an LSP register with due-diligence evidence and review dates.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CF",
+          "para": "6(2)-(3)",
+          "para_label": "paras 6(2)-(3)"
+        },
+        {
+          "src": "CB-CF",
+          "para": "6(2)",
+          "para_label": "para 6(2)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [
+        "digital_lending"
+      ],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DP-01",
+      "area": "data",
+      "title": "Payment system data stored only in India",
+      "requirement": "Entire payment system data is stored in systems located only in India. If processed abroad, delete it there and bring it back within one business day or 24 hours, whichever is earlier.",
+      "fix": "Keep transaction and payment data stores in Indian regions. Audit SDKs and SaaS that see payment data.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "PSD",
+          "para": "with its FAQs",
+          "para_label": "(with its FAQs)"
+        }
+      ],
+      "applies_to": [
+        "bank",
+        "nbfc",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "payments"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DP-02",
+      "area": "data",
+      "title": "Aadhaar numbers only in an Aadhaar Data Vault",
+      "requirement": "Store Aadhaar numbers and connected data only in an encrypted Aadhaar Data Vault (HSM-backed). Other systems use a reference key. Hashing Aadhaar is not allowed as a reference key. No masked or encrypted copies elsewhere (last 4 digits only).",
+      "fix": "Introduce an ADV service. Replace aadhaar columns with reference keys. Remove hashes and masked copies from business databases and logs.",
+      "severity": "BLOCKER",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "UIDAI",
+          "para": "Circular of 25 Jul 2017; Circular 14 of 2025; ADV FAQs",
+          "para_label": "Circular of 25 Jul 2017; Circular 14 of 2025; ADV FAQs"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "aadhaar"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DP-03",
+      "area": "data",
+      "title": "No personal data or secrets in logs, URLs or analytics",
+      "requirement": "Protect customer personal and sensitive data across its lifecycle, including logs, analytics, crash reports and third parties.",
+      "fix": "Mask PAN, Aadhaar, account, card, mobile and OTP at the logger. Move identifiers out of query strings. Strip PII from analytics and error trackers.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CB-CY",
+          "para": "51-53",
+          "para_label": "paras 51-53"
+        },
+        {
+          "src": "DPDP",
+          "para": "Rule 6",
+          "para_label": "Rule 6"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "DP-04",
+      "area": "data",
+      "title": "DPDP notice and consent",
+      "requirement": "Give a clear, itemised notice in plain language before consent. Consent must be free, specific, informed and as easy to withdraw as to give.",
+      "fix": "Version your notices, store consent receipts, and add a one-tap withdrawal path.",
+      "severity": "MEDIUM",
+      "status": "upcoming",
+      "sources": [
+        {
+          "src": "DPDP",
+          "para": "Act ss. 5-6; Rule 3",
+          "para_label": "Act ss. 5-6; Rule 3"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": "2027-05-13",
+      "why": ""
+    },
+    {
+      "id": "DP-05",
+      "area": "data",
+      "title": "DPDP security safeguards and one-year log retention",
+      "requirement": "Use reasonable safeguards: encryption/masking/tokenisation, access control, monitoring, backups, and keep logs and related personal data for at least one year.",
+      "fix": "Encrypt at rest and in transit, enforce RBAC, centralise access logs, and set retention to 365 days or more.",
+      "severity": "MEDIUM",
+      "status": "upcoming",
+      "sources": [
+        {
+          "src": "DPDP",
+          "para": "Rule 6",
+          "para_label": "Rule 6"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": "2027-05-13",
+      "why": ""
+    },
+    {
+      "id": "DP-06",
+      "area": "data",
+      "title": "DPDP breach notice: without delay, detailed report in 72 hours",
+      "requirement": "Tell affected people and the Data Protection Board without delay, then send a detailed report to the Board within 72 hours.",
+      "fix": "Add breach playbooks with templated notices and a 72-hour clock alongside the 6-hour RBI/CERT-In clock.",
+      "severity": "MEDIUM",
+      "status": "upcoming",
+      "sources": [
+        {
+          "src": "DPDP",
+          "para": "Rule 7",
+          "para_label": "Rule 7"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": "2027-05-13",
+      "why": ""
+    },
+    {
+      "id": "DP-07",
+      "area": "data",
+      "title": "Erase personal data when the purpose ends",
+      "requirement": "Erase personal data once the purpose is served or consent is withdrawn, unless another law requires you to keep it (for example KYC/AML record keeping).",
+      "fix": "Tag data with purpose and legal-hold basis. Run scheduled erasure jobs that skip records under statutory retention.",
+      "severity": "MEDIUM",
+      "status": "upcoming",
+      "sources": [
+        {
+          "src": "DPDP",
+          "para": "Act s.8(7)",
+          "para_label": "Act s.8(7)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": "2027-05-13",
+      "why": ""
+    },
+    {
+      "id": "DP-08",
+      "area": "data",
+      "title": "CERT-In: 6-hour reporting and 180-day logs in India",
+      "requirement": "Report specified cyber incidents to CERT-In within 6 hours, keep logs of all ICT systems for a rolling 180 days within India, and sync clocks to NIC/NPL NTP.",
+      "fix": "Set log retention to 180 days or more in an Indian region, sync NTP to NIC/NPL, and pre-fill CERT-In reporting templates.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CERTIN",
+          "para": "directions (ii), (iv)",
+          "para_label": "directions (ii), (iv)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-01",
+      "area": "cyber",
+      "title": "Report cyber incidents to RBI within 6 hours",
+      "requirement": "Report cyber incidents to RBI within six hours of detection on the DAKSH platform and notify CERT-In.",
+      "fix": "Wire alerts to an on-call rota with a 6-hour reporting runbook and DAKSH/CERT-In templates.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "28, 141",
+          "para_label": "paras 28, 141"
+        },
+        {
+          "src": "CB-CY",
+          "para": "182",
+          "para_label": "para 182"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-02",
+      "area": "cyber",
+      "title": "Secure SDLC with separate environments",
+      "requirement": "Build with threat modelling, secure coding and security testing before go-live, and keep development, test and production separate.",
+      "fix": "Add SAST/DAST/SCA to CI, threat-model new features, and block prod credentials in non-prod.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CB-CY",
+          "para": "80, 82, 83, 86",
+          "para_label": "paras 80, 82, 83, 86"
+        },
+        {
+          "src": "NBFC-CY",
+          "para": "39",
+          "para_label": "para 39"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-03",
+      "area": "cyber",
+      "title": "Strong cryptography only",
+      "requirement": "Use strong key lengths, algorithms and protocols. No deprecated or insecure standards.",
+      "fix": "Use AES-GCM, SHA-256+, bcrypt/argon2 for passwords, TLS 1.2+ (prefer 1.3). Remove MD5/SHA-1/DES/RC4/ECB.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "118",
+          "para_label": "para 118"
+        },
+        {
+          "src": "CB-CY",
+          "para": "140",
+          "para_label": "para 140"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-04",
+      "area": "cyber",
+      "title": "Mobile and API traffic encrypted end to end",
+      "requirement": "Mobile services protect information assets and use end-to-end encryption. Never disable certificate validation.",
+      "fix": "Turn off cleartext traffic, remove trust-all certificate code, and add certificate pinning for critical APIs.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "33",
+          "para_label": "para 33"
+        },
+        {
+          "src": "CB-CY",
+          "para": "140",
+          "para_label": "para 140"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-05",
+      "area": "cyber",
+      "title": "Least-privilege access with logging and review",
+      "requirement": "Role-based, need-to-have access. Log and periodically review elevated access. Limit invalid logons and disable dormant accounts.",
+      "fix": "Use RBAC/ABAC, just-in-time admin, lockout policies, and quarterly access reviews.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "21(3), 21(4), 113, 114",
+          "para_label": "paras 21(3), 21(4), 113, 114"
+        },
+        {
+          "src": "CB-CY",
+          "para": "112-113",
+          "para_label": "paras 112-113"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "design",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-06",
+      "area": "cyber",
+      "title": "MFA for privileged users of critical systems",
+      "requirement": "Use multi-factor authentication for privileged users of critical systems and critical activities.",
+      "fix": "Enforce MFA on admin consoles, cloud consoles, CI/CD and database access.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "115, 116(2)",
+          "para_label": "paras 115, 116(2)"
+        },
+        {
+          "src": "CB-CY",
+          "para": "110",
+          "para_label": "para 110"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "design",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-07",
+      "area": "cyber",
+      "title": "VA every 6 months, PT every 12 months",
+      "requirement": "Run vulnerability assessment at least every six months and penetration testing at least every 12 months for critical and customer-facing DMZ systems. Fix findings on time.",
+      "fix": "Schedule VA/PT, track findings to closure with SLAs, and re-test after major releases.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "121, 125",
+          "para_label": "paras 121, 125"
+        },
+        {
+          "src": "CB-CY",
+          "para": "151-152",
+          "para_label": "paras 151-152"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-08",
+      "area": "cyber",
+      "title": "Change and patch management with rollback",
+      "requirement": "Documented change and patch processes with rollback.",
+      "fix": "Use versioned releases, migration rollbacks and approval gates in CI/CD.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "112",
+          "para_label": "para 112"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-09",
+      "area": "cyber",
+      "title": "Third-party code free of known vulnerabilities",
+      "requirement": "Get assurance that vendor and third-party software is free of known vulnerabilities and malware.",
+      "fix": "Run dependency scanning (SCA) in CI, pin versions, and keep an SBOM.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CB-CY",
+          "para": "92",
+          "para_label": "para 92"
+        },
+        {
+          "src": "NBFC-CY",
+          "para": "105-106",
+          "para_label": "paras 105-106"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-10",
+      "area": "cyber",
+      "title": "No secrets in source code",
+      "requirement": "Keys and credentials are protected as information assets and never shipped in code.",
+      "fix": "Move secrets to a vault/KMS, rotate any committed key, and add secret scanning to CI.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "DERIVED",
+          "para": "from CY-03 and DP-03",
+          "para_label": "(from CY-03 and DP-03)"
+        },
+        {
+          "src": "CB-CY",
+          "para": "51, 140",
+          "para_label": "paras 51, 140"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-11",
+      "area": "cyber",
+      "title": "Two-factor authentication for digital payments",
+      "requirement": "Every domestic digital payment uses at least two distinct factors, at least one dynamic for non-card-present, and one factor's compromise must not affect the other. Risk-based extra checks are allowed.",
+      "fix": "Use OTP/device-bound keys/biometric on-device plus PIN. Do not reuse the same channel for both factors.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "AUTH",
+          "para": "6, 8",
+          "para_label": "paras 6, 8"
+        }
+      ],
+      "applies_to": [
+        "bank"
+      ],
+      "requires": [
+        "payments"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-12",
+      "area": "cyber",
+      "title": "Backups, DR and drills",
+      "requirement": "Test backup restores, meet defined RTO/RPO, and run DR drills for critical systems.",
+      "fix": "Automate restore tests, document RTO/RPO per service, and drill switchover.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-CY",
+          "para": "129-137",
+          "para_label": "paras 129-137"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "CY-13",
+      "area": "cyber",
+      "title": "Vendor contracts: audit rights, RBI access, data location",
+      "requirement": "Outsourcing and IT vendor contracts cover audit rights, RBI inspection, data location, incident reporting and exit.",
+      "fix": "Use a contract checklist for every SaaS/LLM/cloud vendor that touches customer data.",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NBFC-OUT",
+          "para": "Ch. III-IV",
+          "para_label": "Ch. III-IV"
+        },
+        {
+          "src": "CB-CY",
+          "para": "126-135",
+          "para_label": "paras 126-135"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "AU-01",
+      "area": "audit",
+      "title": "Tamper-evident audit trail on sensitive systems",
+      "requirement": "Systems that touch critical or sensitive data keep audit logs with minimum fields (date, timestamp, source, destination), support forensics and non-repudiation, and are monitored.",
+      "fix": "Emit structured audit events (see assets/audit-event.schema.json) to an append-only, hash-chained store.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CB-CY",
+          "para": "93-97",
+          "para_label": "paras 93-97"
+        },
+        {
+          "src": "NBFC-CY",
+          "para": "109-111",
+          "para_label": "paras 109-111"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "AU-02",
+      "area": "audit",
+      "title": "Log retention meets CERT-In now and DPDP from May 2027",
+      "requirement": "Keep ICT logs at least 180 days in India (CERT-In). From 13 May 2027 keep logs and related personal data at least one year (DPDP Rule 6).",
+      "fix": "Set retention to 365+ days now to cover both.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CERTIN",
+          "para": "direction (iv)",
+          "para_label": "direction (iv)"
+        },
+        {
+          "src": "DPDP",
+          "para": "Rule 6",
+          "para_label": "Rule 6"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "AU-03",
+      "area": "audit",
+      "title": "Clocks synced to NIC/NPL",
+      "requirement": "Synchronise system clocks with NIC or NPL NTP servers so logs line up for investigations.",
+      "fix": "Point NTP at time.nplindia.org / samay1.nic.in (or servers traceable to them).",
+      "severity": "MEDIUM",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "CERTIN",
+          "para": "direction (i)",
+          "para_label": "direction (i)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [],
+      "check": "process",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "AI-01",
+      "area": "ai",
+      "title": "Inventory every model and AI system before use",
+      "requirement": "No model is used unless it is in the inventory: owner, developer, validator, approver, risk tier, intended use, dependencies, review dates, autonomy level and incidents. Chatbots and third-party models count.",
+      "fix": "Keep assets/ai-inventory.template.yaml in the repo and update it in the same PR as any AI change.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "20-22",
+          "para_label": "paras 20-22"
+        },
+        {
+          "src": "RAAI",
+          "para": "106-109",
+          "para_label": "paras 106-109"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-02",
+      "area": "ai",
+      "title": "Risk-tier AI by materiality",
+      "requirement": "Tier models by customers affected, financial impact, autonomy and reversibility. Review tiers yearly. High-risk and GenAI models need approval by the model risk committee.",
+      "fix": "Add a tier field to each inventory entry and gate deployment on tier-appropriate approval.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "12, 17-19",
+          "para_label": "paras 12, 17-19"
+        },
+        {
+          "src": "RAAI",
+          "para": "35-39",
+          "para_label": "paras 35-39"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "design",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-03",
+      "area": "ai",
+      "title": "Tell customers they are dealing with AI; offer a human",
+      "requirement": "Disclose AI use to customers, state its limits, offer human help on request, and keep a non-AI channel.",
+      "fix": "Show an AI disclosure in the chat header, add 'talk to a person', and keep phone/branch/email paths.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "55",
+          "para_label": "para 55"
+        },
+        {
+          "src": "RAAI",
+          "para": "149, 151",
+          "para_label": "paras 149, 151"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-04",
+      "area": "ai",
+      "title": "Explain AI-influenced decisions",
+      "requirement": "Explain the main factors behind AI-influenced decisions, with stricter thresholds for material decisions such as credit. Use compensating controls where full explainability is not possible.",
+      "fix": "Return reason codes with each credit decision and show them to the borrower and to staff.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "49(1)",
+          "para_label": "para 49(1)"
+        },
+        {
+          "src": "RAAI",
+          "para": "150",
+          "para_label": "para 150"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "design",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-05",
+      "area": "ai",
+      "title": "Human override and kill switch, independent of the AI",
+      "requirement": "Keep human-in-command oversight with override, suspension and kill-switch mechanisms that work independently of the model or agent, plus a fallback process.",
+      "fix": "Put every AI feature behind a server-side flag with a manual fallback path. Test the switch in staging every release.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "50, 56-59",
+          "para_label": "paras 50, 56-59"
+        },
+        {
+          "src": "RAAI",
+          "para": "40-43, 142, 163",
+          "para_label": "paras 40-43, 142, 163"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-06",
+      "area": "ai",
+      "title": "Agents: scoped tools, least privilege, approval for high-impact actions",
+      "requirement": "Define the scope of agent tools, limit actions, apply least privilege, and decide which actions need human approval. Higher consequence means more human control.",
+      "fix": "Split read and write tools. Put money movement, limit changes, waivers and loan approvals behind a maker-checker approval step outside the agent.",
+      "severity": "BLOCKER",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "54(ii)",
+          "para_label": "para 54(ii)"
+        },
+        {
+          "src": "RAAI",
+          "para": "139-141",
+          "para_label": "paras 139-141"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-07",
+      "area": "ai",
+      "title": "Reconstructable logs of AI and agent actions",
+      "requirement": "Log AI and agent actions so material actions can be reconstructed: inputs, outputs, tool calls, model version, approver.",
+      "fix": "Trace every LLM call with request id, model+version, prompt hash, tool calls, output and decision; keep with audit retention.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "52",
+          "para_label": "para 52"
+        },
+        {
+          "src": "RAAI",
+          "para": "142",
+          "para_label": "para 142"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-08",
+      "area": "ai",
+      "title": "GenAI security: prompt injection, leakage, red-teaming",
+      "requirement": "Control prompt injection, jailbreaks, poisoning and data leakage. Treat external inputs as untrusted. Do adversarial testing, and structured red-teaming for high-impact systems.",
+      "fix": "Keep user text out of system prompts, isolate tool outputs, filter outputs for PII, and add an injection test suite to CI.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "50, 54(i)",
+          "para_label": "paras 50, 54(i)"
+        },
+        {
+          "src": "RAAI",
+          "para": "156-160",
+          "para_label": "paras 156-160"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-09",
+      "area": "ai",
+      "title": "Regulated numbers never come from model text",
+      "requirement": "Set control boundaries against hallucination using system-level controls.",
+      "fix": "APR, EMI, fees, penal charges, limits and KFS values come from the loan system of record via tools. The model may only quote them.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "49(2)",
+          "para_label": "para 49(2)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-10",
+      "area": "ai",
+      "title": "Fairness checks and consented training data",
+      "requirement": "Assess bias and apply mitigants. Check data provenance and consent. Use customer data for training or personalisation only within consent and purpose.",
+      "fix": "Exclude protected attributes and test proxies (pincode, name) for disparate impact. Log dataset lineage and consent basis.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "49(3)",
+          "para_label": "para 49(3)"
+        },
+        {
+          "src": "RAAI",
+          "para": "78-80, 154",
+          "para_label": "paras 78-80, 154"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-11",
+      "area": "ai",
+      "title": "Third-party AI: diligence, contracts, fallback",
+      "requirement": "Do due diligence and your own assessment of AI providers. Contracts cover data use, incidents, change notice, audit access, subcontracting and exit. Plan for concentration risk and fallback. Accountability stays with you.",
+      "fix": "Keep a vendor file per AI provider; add a fallback model or manual path; validate black-box models by benchmarking and back-testing.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "43-47",
+          "para_label": "paras 43-47"
+        },
+        {
+          "src": "RAAI",
+          "para": "111-129",
+          "para_label": "paras 111-129"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "process",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-12",
+      "area": "ai",
+      "title": "Pin model versions and log changes",
+      "requirement": "Use a structured change process with versioning, change logs and revalidation thresholds. Providers should give notice of model changes.",
+      "fix": "Pin dated model snapshots, record version in every trace, and revalidate before switching.",
+      "severity": "LOW",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "37-40",
+          "para_label": "paras 37-40"
+        },
+        {
+          "src": "RAAI",
+          "para": "129",
+          "para_label": "para 129"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-13",
+      "area": "ai",
+      "title": "Independent validation before and after deployment",
+      "requirement": "Validate models independently before deployment, after changes, on triggers and periodically.",
+      "fix": "Keep eval suites and validation reports per model version; validators independent of builders.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "28-32",
+          "para_label": "paras 28-32"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "process",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-14",
+      "area": "ai",
+      "title": "Monitor, suspend and respond to AI incidents",
+      "requirement": "Monitor performance and stability; define suspension triggers; detect, isolate, investigate and fix AI incidents with root cause analysis.",
+      "fix": "Dashboards for drift, refusal and error rates; alert thresholds that auto-disable via the AI-05 switch.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "35-36",
+          "para_label": "paras 35-36"
+        },
+        {
+          "src": "RAAI",
+          "para": "103, 168-170",
+          "para_label": "paras 103, 168-170"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "design",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-15",
+      "area": "ai",
+      "title": "Grievance redress covers AI decisions",
+      "requirement": "Grievance redressal covers AI-assisted decisions, and staff can review, correct or override AI outcomes.",
+      "fix": "Tag complaints that touch AI and give agents an override tool with an audit trail.",
+      "severity": "MEDIUM",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "MRM",
+          "para": "24",
+          "para_label": "para 24"
+        },
+        {
+          "src": "RAAI",
+          "para": "152-153",
+          "para_label": "paras 152-153"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "design",
+      "effective": "2027-04-01",
+      "why": ""
+    },
+    {
+      "id": "AI-16",
+      "area": "ai",
+      "title": "Customer data sent to external LLMs: minimise, redact, keep in India",
+      "requirement": "Understand a provider's data handling before sharing data. Lending and payment data must stay in India (DL-04, DP-01).",
+      "fix": "Redact PII before the call, prefer India-region or self-hosted models, and get no-retention/no-training terms in the contract.",
+      "severity": "HIGH",
+      "status": "guidance",
+      "sources": [
+        {
+          "src": "RAAI",
+          "para": "118, 154",
+          "para_label": "paras 118, 154"
+        },
+        {
+          "src": "NBFC-CF",
+          "para": "14(4)",
+          "para_label": "para 14(4)"
+        },
+        {
+          "src": "PSD",
+          "para": "whole circular",
+          "para_label": "(whole circular)"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "NP-01",
+      "area": "npci",
+      "title": "UPI API discipline: queue and rate-limit system calls",
+      "requirement": "PSPs monitor and moderate UPI API traffic. Balance enquiry is capped at 50 per app per customer per day. AutoPay runs in non-peak hours. System-initiated APIs are queued and rate-limited.",
+      "fix": "Show balance from transaction notifications, never poll balance or status in loops, and add backoff and caps per customer.",
+      "severity": "HIGH",
+      "status": "binding",
+      "sources": [
+        {
+          "src": "NPCI-API",
+          "para": "whole circular",
+          "para_label": "(whole circular)"
+        }
+      ],
+      "applies_to": [
+        "bank"
+      ],
+      "requires": [
+        "upi_psp"
+      ],
+      "check": "code",
+      "effective": null,
+      "why": ""
+    },
+    {
+      "id": "NP-02",
+      "area": "npci",
+      "title": "Agentic UPI payments: no formal NPCI framework yet",
+      "requirement": "NPCI is reported to be building a Unified Agent Protocol and agent registry. Until it is formal, agent-initiated payments must still meet RBI two-factor rules or a listed exemption such as an authorised mandate.",
+      "fix": "Keep the user authenticating each payment or use mandates within their limits. Track NPCI circulars for UAP.",
+      "severity": "INFO",
+      "status": "watch",
+      "sources": [
+        {
+          "src": "NPCI-UAP",
+          "para": "reported, not issued",
+          "para_label": "(reported, not issued)"
+        },
+        {
+          "src": "AUTH",
+          "para": "6",
+          "para_label": "para 6"
+        }
+      ],
+      "applies_to": [
+        "nbfc",
+        "bank",
+        "lsp",
+        "vendor"
+      ],
+      "requires": [
+        "ai",
+        "payments"
+      ],
+      "check": "design",
+      "effective": null,
+      "why": ""
+    }
+  ],
+  "detectors": [
+    {
+      "id": "D-DL02-ANDROID",
+      "rule": "DL-02",
+      "kind": "regex",
+      "path": "AndroidManifest\\.xml$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "android\\.permission\\.(READ_CONTACTS|WRITE_CONTACTS|GET_ACCOUNTS|READ_CALL_LOG|WRITE_CALL_LOG|PROCESS_OUTGOING_CALLS|CALL_PHONE|ANSWER_PHONE_CALLS|READ_PHONE_STATE|READ_PHONE_NUMBERS|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE|READ_MEDIA_IMAGES|READ_MEDIA_VIDEO|READ_MEDIA_AUDIO)\\b",
+      "confidence": "high",
+      "message": "Lending app requests a permission for contacts, call logs, telephony or files/media."
+    },
+    {
+      "id": "D-DL02-SMS",
+      "rule": "DL-02",
+      "kind": "regex",
+      "path": "AndroidManifest\\.xml$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "android\\.permission\\.(READ_SMS|RECEIVE_SMS|SEND_SMS)\\b",
+      "severity": "HIGH",
+      "confidence": "medium",
+      "message": "SMS permission in a lending app. Likely a telephony function under para 13(1); Play Store policy also restricts it. Use the SMS Retriever / User Consent API for OTP."
+    },
+    {
+      "id": "D-DL02-IOS",
+      "rule": "DL-02",
+      "kind": "regex",
+      "path": "Info\\.plist$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "<key>(NSContactsUsageDescription|NSPhotoLibraryUsageDescription)</key>",
+      "confidence": "high",
+      "message": "iOS app declares contacts or photo library read access in a lending app."
+    },
+    {
+      "id": "D-DL02-IOS-ADD",
+      "rule": "DL-02",
+      "kind": "regex",
+      "path": "Info\\.plist$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "<key>NSPhotoLibraryAddUsageDescription</key>",
+      "severity": "MEDIUM",
+      "confidence": "medium",
+      "message": "iOS app asks to add photos (write-only, no read). Lower risk: confirm it is only used to save files such as statements."
+    },
+    {
+      "id": "D-DL02-PKG",
+      "rule": "DL-02",
+      "kind": "regex",
+      "path": "(package\\.json|pubspec\\.yaml|build\\.gradle(\\.kts)?|Podfile)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(react-native-contacts|expo-contacts|react-native-call-log|react-native-get-sms-android|expo-media-library|contacts_service|flutter_contacts|call_log|\\btelephony\\b|sms_advanced|photo_manager|permission_handler.*contacts)",
+      "confidence": "medium",
+      "message": "Dependency that reads contacts, call logs, SMS or media."
+    },
+    {
+      "id": "D-REGION",
+      "rule": "DL-04",
+      "alt_rule_when": {
+        "payments": "DP-01"
+      },
+      "kind": "region",
+      "path": "\\.(json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|plist|gradle|kts)$|\\.(py|ts|js|cs|go|java)$",
+      "when_any": [
+        "lending",
+        "payments"
+      ],
+      "confidence": "medium",
+      "message": "Cloud region or location outside India in config.",
+      "good_message": "Infrastructure pinned to an Indian region."
+    },
+    {
+      "id": "D-DL05-BIO",
+      "rule": "DL-05",
+      "kind": "same_file",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(face_?embedding|face_?template|face_encodings|fingerprint_?(template|data|image)|biometric_?(data|template|hash|vector)|iris_?template|insightface)",
+      "also": "(?i)(\\.save\\(|insert|persist|to_sql|\\.add\\(|repository|upsert|put_?item|collection\\.)",
+      "confidence": "medium",
+      "message": "Biometric data appears to be persisted."
+    },
+    {
+      "id": "D-DL07-KFS",
+      "allow_i18n": true,
+      "rule": "DL-07",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(\\bkfs\\b|key_?fact(s)?_?statement|KeyFactStatement)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No Key Fact Statement step found in a lending codebase.",
+      "good_message": "KFS step present."
+    },
+    {
+      "id": "D-DL09-COOL",
+      "allow_i18n": true,
+      "rule": "DL-09",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(cooling[_\\- ]?off|look[_\\- ]?up[_\\- ]?period|free[_\\- ]?look)",
+      "absent_severity": "MEDIUM",
+      "confidence": "low",
+      "message": "No cooling-off / look-up period handling found.",
+      "good_message": "Cooling-off period handled."
+    },
+    {
+      "id": "D-DL10-GRV",
+      "allow_i18n": true,
+      "rule": "DL-10",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(grievance|nodal[_\\- ]?officer)",
+      "absent_severity": "MEDIUM",
+      "confidence": "low",
+      "message": "No grievance officer / redressal screen found.",
+      "good_message": "Grievance redressal present."
+    },
+    {
+      "id": "D-DL03-REVOKE",
+      "rule": "DL-03",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)((revoke|withdraw)_?consent|consent_?(revocation|withdrawal|revoke)|revokeConsent|withdrawConsent)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No consent revocation / withdrawal path found.",
+      "good_message": "Consent revocation supported."
+    },
+    {
+      "id": "D-DL01-CONSENT",
+      "rule": "DL-01",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(consent_?(id|record|log|event|receipt|artefact|artifact)|ConsentRecord|ConsentEvent|consent_?audit)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No consent record / audit trail found for data collection.",
+      "good_message": "Consent records captured."
+    },
+    {
+      "id": "D-DL08-POOL",
+      "rule": "DL-08",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(pool(ed)?_?account|pass[_\\-]?through_?account|lsp_?(collection|pool|escrow)_?account|collect_?to_?lsp|lsp_?collects?)",
+      "confidence": "medium",
+      "message": "Funds may flow through an LSP pool or pass-through account."
+    },
+    {
+      "id": "D-DL11-LIMIT",
+      "rule": "DL-11",
+      "kind": "guarded",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "lending"
+      ],
+      "pattern": "(?i)(auto(matic)?_?(credit_?)?limit_?(increase|enhance\\w*|upgrade|bump)|(increase|bump|enhance|raise)_?credit_?limit|autoLimitIncrease|limitEnhancement)",
+      "guard": "(?i)(explicit_?consent|customer_?request(ed)?|requested_?by_?(customer|borrower)|borrower_?request|consent_?id|opt_?in)",
+      "confidence": "medium",
+      "message": "Credit limit increase without a recorded borrower request.",
+      "good_message": "Limit increase tied to an explicit borrower request."
+    },
+    {
+      "id": "D-DP02-HASH",
+      "rule": "DP-02",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.sql$",
+      "when": [
+        "aadhaar"
+      ],
+      "pattern": "(?i)((sha\\d+|md5|hash\\w*|digest)\\s*\\(.{0,60}aadha+r|aadha+r\\w*\\s*=\\s*\\w*(sha\\d+|md5|hash)\\w*\\()",
+      "confidence": "high",
+      "message": "Aadhaar number is hashed. UIDAI does not allow hashes as reference keys."
+    },
+    {
+      "id": "D-DP02-COL",
+      "rule": "DP-02",
+      "kind": "guarded",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(sql|prisma|graphql)$",
+      "when": [
+        "aadhaar"
+      ],
+      "pattern": "(?i)\\b(aadha+r_?(no|num|number)?|uid_?number)\\b\\s*(:|=|varchar|char|text|string|column|Column|\\bString\\b)",
+      "guard": "(?i)(reference_?key|ref_?key|aadhaar_?data_?vault|\\badv\\b|vault_?(token|ref)|uid_?token)",
+      "confidence": "medium",
+      "message": "Aadhaar number stored as a field outside a vault reference.",
+      "good_message": "Aadhaar handled through a vault reference key."
+    },
+    {
+      "id": "D-DP03-LOG",
+      "rule": "DP-03",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "code_only": true,
+      "pattern": "(?i)(\\blog(ger)?\\.(info|debug|warn|warning|error|trace|fatal)|console\\.(log|info|debug|warn|error)|\\bprint\\(|_?logger\\.Log\\w*|\\bLog\\.(d|i|e|w|v)\\(|logging\\.\\w+\\(|log\\.Printf|Serilog\\.Log|logInfo|debugPrint).{0,160}\\b(pan(_?(no|number|card))?|aadha+r\\w*|account_?(no|num|number)|acct_?no|card_?(no|num|number)|cvv|otp|mobile_?(no|number)?|phone_?(no|number)?|dob|date_?of_?birth|password|mpin|upi_?pin)\\b",
+      "confidence": "medium",
+      "message": "Log statement includes a personal or sensitive field."
+    },
+    {
+      "id": "D-DP03-URL",
+      "rule": "DP-03",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "pattern": "(?i)[?&](pan|aadha+r|aadhaar_?no|mobile|phone|account_?(no|number)|otp|dob|card_?number)=",
+      "confidence": "medium",
+      "message": "Personal data placed in a URL query string."
+    },
+    {
+      "id": "D-AU02-RET",
+      "rule": "AU-02",
+      "kind": "retention",
+      "path": "\\.(json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|plist|gradle|kts)$|\\.(py|ts|js|cs)$",
+      "confidence": "medium",
+      "message": "Log retention below the required period.",
+      "good_message": "Log retention 365 days or more."
+    },
+    {
+      "id": "D-AU01-AUDIT",
+      "rule": "AU-01",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when_any": [
+        "lending",
+        "payments",
+        "upi"
+      ],
+      "pattern": "(?i)(audit_?(log|trail|event)s?|AuditEvent|AuditLog|append[_\\-]?only|hash[_\\-]?chain|prev_?hash)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No audit trail implementation found.",
+      "good_message": "Audit trail implementation present."
+    },
+    {
+      "id": "D-CY03-WEAK",
+      "rule": "CY-03",
+      "kind": "regex",
+      "unless": "usedforsecurity\\s*=\\s*False|#\\s*nosec|noqa:\\s*S3(03|24)",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(xml|config|json|ya?ml)$",
+      "pattern": "(hashlib\\.(md5|sha1)\\b|MessageDigest\\.getInstance\\(\\s*\\\"(MD5|SHA-?1)\\\"|\\bMD5\\.Create\\(|\\bSHA1\\.Create\\(|createHash\\(\\s*['\\\"](md5|sha1)['\\\"]|\\bcrypto\\.MD5\\b|\\bmd5\\.New\\(|\\bsha1\\.New\\(|Cipher\\.getInstance\\(\\s*\\\"(DES|DESede|RC4|AES/ECB)[^\\\"]*\\\"|CipherMode\\.ECB|\\bDESCryptoServiceProvider\\b|\\bRC4\\b|SslProtocols\\.(Tls|Tls11|Ssl3)\\b|TLSv1(\\.1)?['\\\"]|ssl\\.PROTOCOL_TLSv1(_1)?\\b|MinVersion:\\s*tls\\.VersionTLS1[01])",
+      "confidence": "medium",
+      "message": "Weak or deprecated cryptography."
+    },
+    {
+      "id": "D-CY04-CLEAR",
+      "rule": "CY-04",
+      "kind": "regex",
+      "path": "(AndroidManifest\\.xml|network_security_config\\.xml)$",
+      "pattern": "(usesCleartextTraffic\\s*=\\s*\\\"true\\\"|cleartextTrafficPermitted\\s*=\\s*\\\"true\\\")",
+      "confidence": "high",
+      "message": "Cleartext (HTTP) traffic allowed in the mobile app."
+    },
+    {
+      "id": "D-CY04-ATS",
+      "rule": "CY-04",
+      "kind": "multiline",
+      "path": "Info\\.plist$",
+      "pattern": "<key>NSAllowsArbitraryLoads</key>\\s*<true\\s*/>",
+      "confidence": "high",
+      "message": "iOS App Transport Security disabled."
+    },
+    {
+      "id": "D-CY04-TRUSTALL",
+      "rule": "CY-04",
+      "kind": "multiline",
+      "path": "\\.(java|kt|kts|scala|groovy)$",
+      "pattern": "(checkServerTrusted\\s*\\([^)]*\\)\\s*(:\\s*Unit\\s*)?(\\{\\s*(//[^\\n]*\\s*)*\\}|=\\s*Unit)|(hostnameVerifier|HostnameVerifier)\\s*\\{\\s*_\\s*,\\s*_\\s*->\\s*true\\s*\\}|setHostnameVerifier\\(\\s*\\(?[^)]*\\)?\\s*->\\s*true\\s*\\))",
+      "severity": "BLOCKER",
+      "confidence": "high",
+      "message": "Custom TrustManager or HostnameVerifier accepts any certificate."
+    },
+    {
+      "id": "D-CY04-CERT",
+      "rule": "CY-04",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "pattern": "(ServerCertificateCustomValidationCallback\\s*=.{0,80}(=>\\s*true|DangerousAcceptAnyServerCertificateValidator)|DangerousAcceptAnyServerCertificateValidator|\\bverify\\s*=\\s*False\\b|rejectUnauthorized\\s*:\\s*false|InsecureSkipVerify\\s*:\\s*true|badCertificateCallback.{0,60}=>\\s*true|TrustAllCerts|ALLOW_ALL_HOSTNAME_VERIFIER|NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*['\\\"]?0)",
+      "severity": "BLOCKER",
+      "confidence": "high",
+      "message": "TLS certificate validation is disabled."
+    },
+    {
+      "id": "D-CY10-SECRET",
+      "rule": "CY-10",
+      "kind": "secret",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$|\\.env(\\..+)?$",
+      "pattern": "((?i:api[_\\-]?key|secret|passwd|password|client[_\\-]?secret|access[_\\-]?token|auth[_\\-]?token|private[_\\-]?key)['\\\"]?\\s*[:=]\\s*['\\\"][^'\\\"\\s]{12,}['\\\"]|\\bsk-(ant-)?[A-Za-z0-9_\\-]{20,}|\\bAKIA[0-9A-Z]{16}\\b|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|\\brzp_(live|test)_[A-Za-z0-9]{10,})",
+      "confidence": "high",
+      "message": "Hard-coded secret or credential."
+    },
+    {
+      "id": "D-NP01-POLL",
+      "rule": "NP-01",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "upi"
+      ],
+      "pattern": "(?i)((balance_?enq\\w*|ReqBalEnq|check_?balance|ReqChkTxn|check_?txn_?status|transaction_?status).{0,120}(setInterval|schedule|cron|@Scheduled|while\\s*\\(\\s*true|while\\s+True|Timer\\(|poll)|(setInterval|@Scheduled|while\\s+True|while\\s*\\(\\s*true|poll\\w*).{0,120}(balance_?enq\\w*|ReqBalEnq|check_?balance|ReqChkTxn|txn_?status))",
+      "confidence": "medium",
+      "message": "UPI balance or status API called in a loop or scheduler."
+    },
+    {
+      "id": "D-AI16-LLM",
+      "rule": "AI-16",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(json|ya?ml|env|config|properties)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(api\\.openai\\.com|api\\.anthropic\\.com|generativelanguage\\.googleapis\\.com|api\\.mistral\\.ai|api\\.cohere\\.(ai|com)|api\\.groq\\.com|openrouter\\.ai)",
+      "confidence": "medium",
+      "message": "Calls an external LLM endpoint. Check what customer data is sent, where it is processed, and the provider's retention terms.",
+      "max_per_file": 1
+    },
+    {
+      "id": "D-AI16-LOCAL",
+      "rule": "AI-16",
+      "kind": "good",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(json|ya?ml|env|config)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(localhost:11434|ollama|bedrock[\\w\\-.]*ap-south-[12]|(centralindia|southindia)[\\w\\-.]*openai|asia-south[12][\\w\\-.]*(aiplatform|vertex))",
+      "message": "Uses a self-hosted or India-region model endpoint.",
+      "max_per_repo": 1
+    },
+    {
+      "id": "D-AI03-DISCLOSE",
+      "allow_i18n": true,
+      "skip_comments": true,
+      "rule": "AI-03",
+      "kind": "repo_signal",
+      "path": "\\.(js|jsx|ts|tsx|vue|svelte|dart|swift|kt|java|html|cshtml|razor|json|xml|strings|arb|po)$|\\.(py|cs)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(you('re| are) (chatting|talking|speaking) (with|to) (an? )?(ai|virtual assistant|bot)|ai[\\- ]?(generated|assistant|powered)|powered by ai|i am an ai|i'm an ai|this is an ai|ai_?disclosure|AiDisclosure)",
+      "absent_severity": "HIGH",
+      "confidence": "low",
+      "message": "LLM in use but no AI disclosure text found.",
+      "good_message": "AI disclosure text present."
+    },
+    {
+      "id": "D-AI03-HUMAN",
+      "allow_i18n": true,
+      "skip_comments": true,
+      "rule": "AI-03",
+      "kind": "repo_signal",
+      "path": "\\.(js|jsx|ts|tsx|vue|svelte|dart|swift|kt|java|html|cshtml|razor|json|xml|strings|arb|po)$|\\.(py|cs)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(talk to (a|an) (human|person|agent|executive)|speak to (a|an) (human|person|agent)|human_?handoff|escalate_?to_?human|handoff_?to_?(human|agent)|live_?agent|transfer_?to_?agent)",
+      "absent_severity": "MEDIUM",
+      "confidence": "low",
+      "message": "No human handoff found for the AI channel.",
+      "good_message": "Human handoff available."
+    },
+    {
+      "id": "D-AI05-KILL",
+      "prefer": "(?i)(copilot|\\bllm\\b|\\bai\\b|agent|chat|prompt|model)",
+      "rule": "AI-05",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(kill[_\\-]?switch|ai_?(enabled|disabled|kill)|disable_?ai|llm_?enabled|feature[_\\- ]?flag|master[_\\- ]?switch|FeatureManagement|IFeatureManager|launchdarkly|unleash|flagsmith|growthbook|circuit[_\\-]?breaker)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No kill switch or feature flag found around AI features.",
+      "good_message": "AI features sit behind a switch/flag."
+    },
+    {
+      "id": "D-AI07-TRACE",
+      "prefer": "(?i)(copilot|\\bllm\\b|\\bai\\b|agent|chat|prompt|model)",
+      "rule": "AI-07",
+      "kind": "repo_signal",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(\\b(langfuse|langsmith|helicone|openinference|arize|phoenix|opentelemetry|otel|otlp|traceloop)\\b|\\b(audit|log)\\w*.{0,40}(prompt|completion|tool_?call|model_?version)|llm_?(audit|trace)|ai_?audit)",
+      "absent_severity": "HIGH",
+      "confidence": "medium",
+      "message": "No tracing or audit logging of LLM calls found.",
+      "good_message": "LLM calls are traced/audited."
+    },
+    {
+      "id": "D-AI06-TOOLS",
+      "rule": "AI-06",
+      "kind": "guarded",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "llm",
+        "agent"
+      ],
+      "pattern": "(?i)((name|tool|function)['\\\"]?\\s*[:=]\\s*['\\\"](disburse\\w*|transfer\\w*|payout\\w*|refund\\w*|initiate_?payment|make_?payment|send_?money|(increase|update|change|set)_?(credit_)?limit|waive\\w*|write_?off\\w*|approve_?loan|sanction\\w*|close_?loan|block_?account|update_?kyc)['\\\"]|def\\s+(disburse\\w*|transfer_\\w+|payout\\w*|refund\\w*|initiate_payment|make_payment|send_money|increase_credit_limit|update_credit_limit|waive\\w*|write_?off\\w*|approve_loan|sanction_loan|close_loan)\\s*\\()",
+      "also": "(@tool\\b|@mcp\\.tool|bind_tools|StructuredTool|tools\\s*=\\s*\\[|tool_choice|AIFunction|KernelFunction|['\\\"]type['\\\"]\\s*:\\s*['\\\"]function['\\\"]|FunctionTool|function_declarations)",
+      "guard": "(?i)(human_?approval|require[sd]?_?approval|approval_?(required|gate|step|id)|maker_?checker|four_?eyes|human_?in_?the_?loop|\\bhitl\\b|interrupt\\(|interrupt_before|needs_?approval|await_?approval|pending_?approval|confirm_?with_?user)",
+      "confidence": "medium",
+      "message": "Agent tool can move money or change credit terms with no approval gate in the same file.",
+      "good_message": "High-impact agent tool sits behind an approval gate."
+    },
+    {
+      "id": "D-AI06-TOOLLIST",
+      "rule": "AI-06",
+      "kind": "guarded",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "llm",
+        "agent"
+      ],
+      "pattern": "['\\\"](\\w+_)?(disburse|transfer_funds|payout|refund|initiate_payment|make_payment|send_money|waive|write_?off|approve_loan|sanction_loan|close_loan|increase_credit_limit|update_credit_limit)\\w*['\\\"]",
+      "also": "(?i)(\\b\\w*tools?\\b\\s*[:=]\\s*\\[|tools/call|\\bmcp\\b|McpClient|tool_calls|toolCalls)",
+      "guard": "(?i)(confirm\\w*\\s*(dialog|step|card|before)|requires?[_\\- ]?(confirmation|approval)|human[_\\- ]?(approval|in[_\\- ]?the[_\\- ]?loop)|maker[_\\- ]?checker|four[_\\- ]?eyes|approval[_\\- ]?(gate|required|queue|step)|needs?[_\\- ]?approval|pending[_\\- ]?approval)",
+      "confidence": "medium",
+      "message": "Agent tool list includes money-moving or credit-changing tools with no approval or confirmation gate in the same file.",
+      "good_message": "Money-moving agent tools require a confirmation or approval step."
+    },
+    {
+      "id": "D-AI08-INJECT",
+      "rule": "AI-08",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)((system_?prompt|system_?message|['\\\"]role['\\\"]\\s*:\\s*['\\\"]system['\\\"]).{0,200}(\\{\\s*(user|input|query|message|question|customer|request)\\w*\\s*\\}|\\$\\{\\s*(user|input|query|message|question|req)\\w*|\\+\\s*(user|input|query|message|question)\\w*\\b|\\.format\\(\\s*(user|input|query|message)))",
+      "confidence": "low",
+      "message": "User input appears to be placed inside the system prompt."
+    },
+    {
+      "id": "D-AI09-NUMBERS",
+      "rule": "AI-09",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(md|txt|ya?ml|json|j2|jinja|prompt)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(calculate|compute|work out|estimate|tell|quote|state)\\s+(the\\s+)?(customer'?s?\\s+|borrower'?s?\\s+|their\\s+)?(apr|annual percentage rate|interest rate|emi|processing fee|penal (charge|interest)|foreclosure (charge|fee))",
+      "confidence": "low",
+      "message": "Prompt asks the model to produce APR/EMI/fees. These must come from the system of record."
+    },
+    {
+      "id": "D-AI10-PROTECTED",
+      "rule": "AI-10",
+      "kind": "same_file",
+      "path": "\\.(py|ipynb|r|R|scala|sql)$",
+      "pattern": "(?i)['\\\"](gender|sex|religion|caste|community|marital_?status|ethnicity|disability)['\\\"]",
+      "also": "(?i)(\\.fit\\(|train_test_split|xgboost|lightgbm|catboost|sklearn|feature_?(cols|columns|list)|model\\.train)",
+      "confidence": "medium",
+      "message": "Protected attribute appears in a model training file. Fairness review needed."
+    },
+    {
+      "id": "D-AI12-PIN",
+      "rule": "AI-12",
+      "kind": "regex",
+      "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(model(_?name|_?id)?['\\\"]?\\s*[:=]\\s*['\\\"][\\w.\\-:/]*-latest['\\\"])",
+      "confidence": "high",
+      "message": "Unpinned model alias ('-latest')."
+    },
+    {
+      "id": "D-AI01-INV",
+      "rule": "AI-01",
+      "kind": "repo_signal",
+      "path": "\\.(ya?ml|json|md|csv)$",
+      "when": [
+        "llm"
+      ],
+      "pattern": "(?i)(ai[_\\-]?inventory|model[_\\-]?inventory|model[_\\-]?card|model_?registry|mlflow)",
+      "path_match": true,
+      "absent_severity": "MEDIUM",
+      "confidence": "medium",
+      "message": "No AI/model inventory or model card found in the repo.",
+      "good_message": "AI/model inventory present."
+    }
+  ]
+}

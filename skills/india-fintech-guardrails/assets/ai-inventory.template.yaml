@@ -1,0 +1,40 @@
+# AI / model inventory — one entry per model, prompt-based feature or agent.
+# Maps to RBI MRM Guidance 2026 paras 20-22 and RAAI Guidance 2026 paras 106-109.
+# Update this file in the same PR as any AI change.
+- id: servicing-assistant            # stable id used in traces and audit events
+  name: Loan servicing chat assistant
+  purpose: Answer repayment and statement questions for existing borrowers
+  customer_facing: true
+  decisions_influenced: none         # e.g. credit_approval, pricing, collections, none
+  owner: lending-platform-team       # business owner
+  developer: ai-platform-team
+  validator: model-risk-team         # independent of developer and owner (MRM 7(8))
+  approver: MRMC                     # high-risk and GenAI need model risk committee approval (MRM 12)
+  risk_tier: medium                  # low | medium | high — by customers affected, money, autonomy, reversibility
+  oversight_mode: human_can_intervene # human_approves_each | human_can_intervene | autonomous_within_bounds (RAAI 40)
+  autonomy:
+    tools_read: [get_loan_terms, get_statement]
+    tools_write: [request_callback]  # any money/terms change must be an approval request, never direct
+    approval_required_for: [disburse, refund, waive, limit_change]
+  model:
+    provider: self-hosted            # vendor name or self-hosted
+    name: llama3.1:8b-instruct
+    version: 2026-11-02              # pinned; never "latest"
+    region: ap-south-1               # where inference and logs run
+  data:
+    inputs: [loan_id, question_text]
+    pii_sent_to_model: false
+    training_on_customer_data: false
+    consent_basis: loan_servicing
+  controls:
+    disclosure_text: "You're chatting with an AI assistant."
+    human_handoff: true
+    kill_switch: flags/ai_servicing_assistant
+    tracing: langfuse -> audit store (365d, India)
+    injection_tests: tests/ai/injection_cases.yaml
+  validation:
+    last_validated: 2026-11-20
+    next_review: 2027-05-20
+    report: docs/validation/servicing-assistant-2026-11.md
+  incidents: []
+  status: production                 # experiment | pilot | production | decommissioned

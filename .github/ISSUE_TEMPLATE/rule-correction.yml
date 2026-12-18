@@ -1,0 +1,24 @@
+name: Rule correction
+description: A citation, paragraph, date or status is wrong or out of date
+labels: [rules]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: DL-04
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source link and the date you read it
+      description: rbi.org.in, npci.org.in, meity.gov.in, uidai.gov.in or cert-in.org.in
+    validations:
+      required: true

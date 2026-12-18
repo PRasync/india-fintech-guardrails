@@ -1,0 +1,21 @@
+name: Regulatory change
+description: A new or amended RBI, NPCI, UIDAI, MeitY or CERT-In instrument that may change a rule
+labels: [regulatory-change, needs-triage]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Official link
+      description: rbi.org.in, npci.org.in, uidai.gov.in, meity.gov.in or cert-in.org.in
+    validations:
+      required: true
+  - type: input
+    id: instrument
+    attributes:
+      label: Instrument, reference number and date
+      placeholder: "RBI/2026-27/xxx, DoR.xxx, 14 Dec 2026"
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes, and which rules it may affect
+      description: Rule ids if you know them (DL-04, AI-06...). Paragraph numbers help.

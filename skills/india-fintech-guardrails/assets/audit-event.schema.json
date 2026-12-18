@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PRasync/india-fintech-guardrails/assets/audit-event.schema.json",
+  "title": "Audit event (india-fintech-guardrails)",
+  "description": "Minimum audit event covering RBI cyber audit-log fields, CERT-In time sync, DPDP safeguards, lending consent trail and RBI MRM/RAAI AI traceability.",
+  "type": "object",
+  "required": ["event_id", "ts", "actor", "action", "resource", "request_id", "hash"],
+  "properties": {
+    "event_id": {"type": "string", "description": "Unique, sortable id (ULID/UUIDv7)."},
+    "ts": {"type": "string", "format": "date-time", "description": "With offset. Clock synced to NIC/NPL NTP (CERT-In)."},
+    "actor": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": {"enum": ["customer", "staff", "agent", "system", "vendor"]},
+        "id": {"type": "string", "description": "Opaque id. Never PAN/Aadhaar/mobile."},
+        "ip": {"type": "string"},
+        "device_id": {"type": "string"}
+      }
+    },
+    "agent": {
+      "type": "object",
+      "description": "Required when actor.type is agent or an AI model influenced the action (RAAI 142, MRM 52).",
+      "properties": {
+        "name": {"type": "string", "description": "Inventory id (assets/ai-inventory.template.yaml)."},
+        "model": {"type": "string", "description": "Provider/model@pinned-version."},
+        "run_id": {"type": "string"},
+        "prompt_template_id": {"type": "string"},
+        "prompt_hash": {"type": "string"},
+        "tool_calls": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "action": {"type": "string", "description": "domain.object.verb, e.g. loan.disburse.requested"},
+    "resource": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {"type": {"type": "string"}, "id": {"type": "string"}}
+    },
+    "purpose": {"type": "string", "description": "Processing purpose (DPDP, lending para 13)."},
+    "consent_id": {"type": ["string", "null"], "description": "Consent receipt id (DL-01)."},
+    "decision": {
+      "type": "object",
+      "properties": {
+        "outcome": {"type": "string"},
+        "reason_codes": {"type": "array", "items": {"type": "string"}, "description": "Explainability (AI-04)."}
+      }
+    },
+    "approver": {"type": ["object", "null"], "description": "Human approver for high-impact actions (AI-06)."},
+    "request_id": {"type": "string"},
+    "source": {"type": "string", "description": "Originating system/service."},
+    "destination": {"type": "string", "description": "Target system (bank cyber para 94 minimum fields)."},
+    "prev_hash": {"type": ["string", "null"], "description": "Hash of previous event in the chain (tamper evidence)."},
+    "hash": {"type": "string", "description": "sha256 over the canonical event without this field."}
+  },
+  "additionalProperties": true
+}

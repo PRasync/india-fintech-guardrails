@@ -1,0 +1,34 @@
+name: regulatory-watch
+# Reads official RBI, NPCI, UIDAI, MeitY and CERT-In pages and opens an issue per relevant new item.
+# Off until you set the repository variable REGWATCH_ENABLED=true. Run once with seed=true first.
+on:
+  schedule:
+    - cron: "23 2 * * 1-5"   # weekdays 07:53 IST
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "First run: record current items in one baseline issue, open nothing else"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    if: vars.REGWATCH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Labels
+        run: |
+          gh label create regulatory-change --color B60205 --description "New official item that may change a rule" --force
+          gh label create regwatch-baseline --color EDEDED --description "Items known when the watch started" --force
+          gh label create needs-triage --color FBCA04 --force
+          gh label create agent-ready --color 0E8A16 --description "Triaged: Claude may draft the PR" --force
+      - name: Watch
+        run: python tools/regwatch.py ${{ inputs.seed && '--seed' || '--create-issues' }}

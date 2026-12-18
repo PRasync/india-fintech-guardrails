@@ -1,0 +1,511 @@
+[
+  {
+    "id": "D-DL02-ANDROID",
+    "rule": "DL-02",
+    "kind": "regex",
+    "path": "AndroidManifest\\.xml$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "android\\.permission\\.(READ_CONTACTS|WRITE_CONTACTS|GET_ACCOUNTS|READ_CALL_LOG|WRITE_CALL_LOG|PROCESS_OUTGOING_CALLS|CALL_PHONE|ANSWER_PHONE_CALLS|READ_PHONE_STATE|READ_PHONE_NUMBERS|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE|READ_MEDIA_IMAGES|READ_MEDIA_VIDEO|READ_MEDIA_AUDIO)\\b",
+    "confidence": "high",
+    "message": "Lending app requests a permission for contacts, call logs, telephony or files/media."
+  },
+  {
+    "id": "D-DL02-SMS",
+    "rule": "DL-02",
+    "kind": "regex",
+    "path": "AndroidManifest\\.xml$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "android\\.permission\\.(READ_SMS|RECEIVE_SMS|SEND_SMS)\\b",
+    "severity": "HIGH",
+    "confidence": "medium",
+    "message": "SMS permission in a lending app. Likely a telephony function under para 13(1); Play Store policy also restricts it. Use the SMS Retriever / User Consent API for OTP."
+  },
+  {
+    "id": "D-DL02-IOS",
+    "rule": "DL-02",
+    "kind": "regex",
+    "path": "Info\\.plist$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "<key>(NSContactsUsageDescription|NSPhotoLibraryUsageDescription)</key>",
+    "confidence": "high",
+    "message": "iOS app declares contacts or photo library read access in a lending app."
+  },
+  {
+    "id": "D-DL02-IOS-ADD",
+    "rule": "DL-02",
+    "kind": "regex",
+    "path": "Info\\.plist$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "<key>NSPhotoLibraryAddUsageDescription</key>",
+    "severity": "MEDIUM",
+    "confidence": "medium",
+    "message": "iOS app asks to add photos (write-only, no read). Lower risk: confirm it is only used to save files such as statements."
+  },
+  {
+    "id": "D-DL02-PKG",
+    "rule": "DL-02",
+    "kind": "regex",
+    "path": "(package\\.json|pubspec\\.yaml|build\\.gradle(\\.kts)?|Podfile)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(react-native-contacts|expo-contacts|react-native-call-log|react-native-get-sms-android|expo-media-library|contacts_service|flutter_contacts|call_log|\\btelephony\\b|sms_advanced|photo_manager|permission_handler.*contacts)",
+    "confidence": "medium",
+    "message": "Dependency that reads contacts, call logs, SMS or media."
+  },
+  {
+    "id": "D-REGION",
+    "rule": "DL-04",
+    "alt_rule_when": {
+      "payments": "DP-01"
+    },
+    "kind": "region",
+    "path": "\\.(json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|plist|gradle|kts)$|\\.(py|ts|js|cs|go|java)$",
+    "when_any": [
+      "lending",
+      "payments"
+    ],
+    "confidence": "medium",
+    "message": "Cloud region or location outside India in config.",
+    "good_message": "Infrastructure pinned to an Indian region."
+  },
+  {
+    "id": "D-DL05-BIO",
+    "rule": "DL-05",
+    "kind": "same_file",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(face_?embedding|face_?template|face_encodings|fingerprint_?(template|data|image)|biometric_?(data|template|hash|vector)|iris_?template|insightface)",
+    "also": "(?i)(\\.save\\(|insert|persist|to_sql|\\.add\\(|repository|upsert|put_?item|collection\\.)",
+    "confidence": "medium",
+    "message": "Biometric data appears to be persisted."
+  },
+  {
+    "id": "D-DL07-KFS",
+    "allow_i18n": true,
+    "rule": "DL-07",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(\\bkfs\\b|key_?fact(s)?_?statement|KeyFactStatement)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No Key Fact Statement step found in a lending codebase.",
+    "good_message": "KFS step present."
+  },
+  {
+    "id": "D-DL09-COOL",
+    "allow_i18n": true,
+    "rule": "DL-09",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(cooling[_\\- ]?off|look[_\\- ]?up[_\\- ]?period|free[_\\- ]?look)",
+    "absent_severity": "MEDIUM",
+    "confidence": "low",
+    "message": "No cooling-off / look-up period handling found.",
+    "good_message": "Cooling-off period handled."
+  },
+  {
+    "id": "D-DL10-GRV",
+    "allow_i18n": true,
+    "rule": "DL-10",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(grievance|nodal[_\\- ]?officer)",
+    "absent_severity": "MEDIUM",
+    "confidence": "low",
+    "message": "No grievance officer / redressal screen found.",
+    "good_message": "Grievance redressal present."
+  },
+  {
+    "id": "D-DL03-REVOKE",
+    "rule": "DL-03",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle|md|html|cshtml|razor|strings|ipynb)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)((revoke|withdraw)_?consent|consent_?(revocation|withdrawal|revoke)|revokeConsent|withdrawConsent)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No consent revocation / withdrawal path found.",
+    "good_message": "Consent revocation supported."
+  },
+  {
+    "id": "D-DL01-CONSENT",
+    "rule": "DL-01",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(consent_?(id|record|log|event|receipt|artefact|artifact)|ConsentRecord|ConsentEvent|consent_?audit)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No consent record / audit trail found for data collection.",
+    "good_message": "Consent records captured."
+  },
+  {
+    "id": "D-DL08-POOL",
+    "rule": "DL-08",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(pool(ed)?_?account|pass[_\\-]?through_?account|lsp_?(collection|pool|escrow)_?account|collect_?to_?lsp|lsp_?collects?)",
+    "confidence": "medium",
+    "message": "Funds may flow through an LSP pool or pass-through account."
+  },
+  {
+    "id": "D-DL11-LIMIT",
+    "rule": "DL-11",
+    "kind": "guarded",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "lending"
+    ],
+    "pattern": "(?i)(auto(matic)?_?(credit_?)?limit_?(increase|enhance\\w*|upgrade|bump)|(increase|bump|enhance|raise)_?credit_?limit|autoLimitIncrease|limitEnhancement)",
+    "guard": "(?i)(explicit_?consent|customer_?request(ed)?|requested_?by_?(customer|borrower)|borrower_?request|consent_?id|opt_?in)",
+    "confidence": "medium",
+    "message": "Credit limit increase without a recorded borrower request.",
+    "good_message": "Limit increase tied to an explicit borrower request."
+  },
+  {
+    "id": "D-DP02-HASH",
+    "rule": "DP-02",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.sql$",
+    "when": [
+      "aadhaar"
+    ],
+    "pattern": "(?i)((sha\\d+|md5|hash\\w*|digest)\\s*\\(.{0,60}aadha+r|aadha+r\\w*\\s*=\\s*\\w*(sha\\d+|md5|hash)\\w*\\()",
+    "confidence": "high",
+    "message": "Aadhaar number is hashed. UIDAI does not allow hashes as reference keys."
+  },
+  {
+    "id": "D-DP02-COL",
+    "rule": "DP-02",
+    "kind": "guarded",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(sql|prisma|graphql)$",
+    "when": [
+      "aadhaar"
+    ],
+    "pattern": "(?i)\\b(aadha+r_?(no|num|number)?|uid_?number)\\b\\s*(:|=|varchar|char|text|string|column|Column|\\bString\\b)",
+    "guard": "(?i)(reference_?key|ref_?key|aadhaar_?data_?vault|\\badv\\b|vault_?(token|ref)|uid_?token)",
+    "confidence": "medium",
+    "message": "Aadhaar number stored as a field outside a vault reference.",
+    "good_message": "Aadhaar handled through a vault reference key."
+  },
+  {
+    "id": "D-DP03-LOG",
+    "rule": "DP-03",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "code_only": true,
+    "pattern": "(?i)(\\blog(ger)?\\.(info|debug|warn|warning|error|trace|fatal)|console\\.(log|info|debug|warn|error)|\\bprint\\(|_?logger\\.Log\\w*|\\bLog\\.(d|i|e|w|v)\\(|logging\\.\\w+\\(|log\\.Printf|Serilog\\.Log|logInfo|debugPrint).{0,160}\\b(pan(_?(no|number|card))?|aadha+r\\w*|account_?(no|num|number)|acct_?no|card_?(no|num|number)|cvv|otp|mobile_?(no|number)?|phone_?(no|number)?|dob|date_?of_?birth|password|mpin|upi_?pin)\\b",
+    "confidence": "medium",
+    "message": "Log statement includes a personal or sensitive field."
+  },
+  {
+    "id": "D-DP03-URL",
+    "rule": "DP-03",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "pattern": "(?i)[?&](pan|aadha+r|aadhaar_?no|mobile|phone|account_?(no|number)|otp|dob|card_?number)=",
+    "confidence": "medium",
+    "message": "Personal data placed in a URL query string."
+  },
+  {
+    "id": "D-AU02-RET",
+    "rule": "AU-02",
+    "kind": "retention",
+    "path": "\\.(json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|plist|gradle|kts)$|\\.(py|ts|js|cs)$",
+    "confidence": "medium",
+    "message": "Log retention below the required period.",
+    "good_message": "Log retention 365 days or more."
+  },
+  {
+    "id": "D-AU01-AUDIT",
+    "rule": "AU-01",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when_any": [
+      "lending",
+      "payments",
+      "upi"
+    ],
+    "pattern": "(?i)(audit_?(log|trail|event)s?|AuditEvent|AuditLog|append[_\\-]?only|hash[_\\-]?chain|prev_?hash)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No audit trail implementation found.",
+    "good_message": "Audit trail implementation present."
+  },
+  {
+    "id": "D-CY03-WEAK",
+    "rule": "CY-03",
+    "kind": "regex",
+    "unless": "usedforsecurity\\s*=\\s*False|#\\s*nosec|noqa:\\s*S3(03|24)",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(xml|config|json|ya?ml)$",
+    "pattern": "(hashlib\\.(md5|sha1)\\b|MessageDigest\\.getInstance\\(\\s*\\\"(MD5|SHA-?1)\\\"|\\bMD5\\.Create\\(|\\bSHA1\\.Create\\(|createHash\\(\\s*['\\\"](md5|sha1)['\\\"]|\\bcrypto\\.MD5\\b|\\bmd5\\.New\\(|\\bsha1\\.New\\(|Cipher\\.getInstance\\(\\s*\\\"(DES|DESede|RC4|AES/ECB)[^\\\"]*\\\"|CipherMode\\.ECB|\\bDESCryptoServiceProvider\\b|\\bRC4\\b|SslProtocols\\.(Tls|Tls11|Ssl3)\\b|TLSv1(\\.1)?['\\\"]|ssl\\.PROTOCOL_TLSv1(_1)?\\b|MinVersion:\\s*tls\\.VersionTLS1[01])",
+    "confidence": "medium",
+    "message": "Weak or deprecated cryptography."
+  },
+  {
+    "id": "D-CY04-CLEAR",
+    "rule": "CY-04",
+    "kind": "regex",
+    "path": "(AndroidManifest\\.xml|network_security_config\\.xml)$",
+    "pattern": "(usesCleartextTraffic\\s*=\\s*\\\"true\\\"|cleartextTrafficPermitted\\s*=\\s*\\\"true\\\")",
+    "confidence": "high",
+    "message": "Cleartext (HTTP) traffic allowed in the mobile app."
+  },
+  {
+    "id": "D-CY04-ATS",
+    "rule": "CY-04",
+    "kind": "multiline",
+    "path": "Info\\.plist$",
+    "pattern": "<key>NSAllowsArbitraryLoads</key>\\s*<true\\s*/>",
+    "confidence": "high",
+    "message": "iOS App Transport Security disabled."
+  },
+  {
+    "id": "D-CY04-TRUSTALL",
+    "rule": "CY-04",
+    "kind": "multiline",
+    "path": "\\.(java|kt|kts|scala|groovy)$",
+    "pattern": "(checkServerTrusted\\s*\\([^)]*\\)\\s*(:\\s*Unit\\s*)?(\\{\\s*(//[^\\n]*\\s*)*\\}|=\\s*Unit)|(hostnameVerifier|HostnameVerifier)\\s*\\{\\s*_\\s*,\\s*_\\s*->\\s*true\\s*\\}|setHostnameVerifier\\(\\s*\\(?[^)]*\\)?\\s*->\\s*true\\s*\\))",
+    "severity": "BLOCKER",
+    "confidence": "high",
+    "message": "Custom TrustManager or HostnameVerifier accepts any certificate."
+  },
+  {
+    "id": "D-CY04-CERT",
+    "rule": "CY-04",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "pattern": "(ServerCertificateCustomValidationCallback\\s*=.{0,80}(=>\\s*true|DangerousAcceptAnyServerCertificateValidator)|DangerousAcceptAnyServerCertificateValidator|\\bverify\\s*=\\s*False\\b|rejectUnauthorized\\s*:\\s*false|InsecureSkipVerify\\s*:\\s*true|badCertificateCallback.{0,60}=>\\s*true|TrustAllCerts|ALLOW_ALL_HOSTNAME_VERIFIER|NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*['\\\"]?0)",
+    "severity": "BLOCKER",
+    "confidence": "high",
+    "message": "TLS certificate validation is disabled."
+  },
+  {
+    "id": "D-CY10-SECRET",
+    "rule": "CY-10",
+    "kind": "secret",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$|\\.env(\\..+)?$",
+    "pattern": "((?i:api[_\\-]?key|secret|passwd|password|client[_\\-]?secret|access[_\\-]?token|auth[_\\-]?token|private[_\\-]?key)['\\\"]?\\s*[:=]\\s*['\\\"][^'\\\"\\s]{12,}['\\\"]|\\bsk-(ant-)?[A-Za-z0-9_\\-]{20,}|\\bAKIA[0-9A-Z]{16}\\b|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|\\brzp_(live|test)_[A-Za-z0-9]{10,})",
+    "confidence": "high",
+    "message": "Hard-coded secret or credential."
+  },
+  {
+    "id": "D-NP01-POLL",
+    "rule": "NP-01",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "upi"
+    ],
+    "pattern": "(?i)((balance_?enq\\w*|ReqBalEnq|check_?balance|ReqChkTxn|check_?txn_?status|transaction_?status).{0,120}(setInterval|schedule|cron|@Scheduled|while\\s*\\(\\s*true|while\\s+True|Timer\\(|poll)|(setInterval|@Scheduled|while\\s+True|while\\s*\\(\\s*true|poll\\w*).{0,120}(balance_?enq\\w*|ReqBalEnq|check_?balance|ReqChkTxn|txn_?status))",
+    "confidence": "medium",
+    "message": "UPI balance or status API called in a loop or scheduler."
+  },
+  {
+    "id": "D-AI16-LLM",
+    "rule": "AI-16",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(json|ya?ml|env|config|properties)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(api\\.openai\\.com|api\\.anthropic\\.com|generativelanguage\\.googleapis\\.com|api\\.mistral\\.ai|api\\.cohere\\.(ai|com)|api\\.groq\\.com|openrouter\\.ai)",
+    "confidence": "medium",
+    "message": "Calls an external LLM endpoint. Check what customer data is sent, where it is processed, and the provider's retention terms.",
+    "max_per_file": 1
+  },
+  {
+    "id": "D-AI16-LOCAL",
+    "rule": "AI-16",
+    "kind": "good",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(json|ya?ml|env|config)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(localhost:11434|ollama|bedrock[\\w\\-.]*ap-south-[12]|(centralindia|southindia)[\\w\\-.]*openai|asia-south[12][\\w\\-.]*(aiplatform|vertex))",
+    "message": "Uses a self-hosted or India-region model endpoint.",
+    "max_per_repo": 1
+  },
+  {
+    "id": "D-AI03-DISCLOSE",
+    "allow_i18n": true,
+    "skip_comments": true,
+    "rule": "AI-03",
+    "kind": "repo_signal",
+    "path": "\\.(js|jsx|ts|tsx|vue|svelte|dart|swift|kt|java|html|cshtml|razor|json|xml|strings|arb|po)$|\\.(py|cs)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(you('re| are) (chatting|talking|speaking) (with|to) (an? )?(ai|virtual assistant|bot)|ai[\\- ]?(generated|assistant|powered)|powered by ai|i am an ai|i'm an ai|this is an ai|ai_?disclosure|AiDisclosure)",
+    "absent_severity": "HIGH",
+    "confidence": "low",
+    "message": "LLM in use but no AI disclosure text found.",
+    "good_message": "AI disclosure text present."
+  },
+  {
+    "id": "D-AI03-HUMAN",
+    "allow_i18n": true,
+    "skip_comments": true,
+    "rule": "AI-03",
+    "kind": "repo_signal",
+    "path": "\\.(js|jsx|ts|tsx|vue|svelte|dart|swift|kt|java|html|cshtml|razor|json|xml|strings|arb|po)$|\\.(py|cs)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(talk to (a|an) (human|person|agent|executive)|speak to (a|an) (human|person|agent)|human_?handoff|escalate_?to_?human|handoff_?to_?(human|agent)|live_?agent|transfer_?to_?agent)",
+    "absent_severity": "MEDIUM",
+    "confidence": "low",
+    "message": "No human handoff found for the AI channel.",
+    "good_message": "Human handoff available."
+  },
+  {
+    "id": "D-AI05-KILL",
+    "prefer": "(?i)(copilot|\\bllm\\b|\\bai\\b|agent|chat|prompt|model)",
+    "rule": "AI-05",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(kill[_\\-]?switch|ai_?(enabled|disabled|kill)|disable_?ai|llm_?enabled|feature[_\\- ]?flag|master[_\\- ]?switch|FeatureManagement|IFeatureManager|launchdarkly|unleash|flagsmith|growthbook|circuit[_\\-]?breaker)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No kill switch or feature flag found around AI features.",
+    "good_message": "AI features sit behind a switch/flag."
+  },
+  {
+    "id": "D-AI07-TRACE",
+    "prefer": "(?i)(copilot|\\bllm\\b|\\bai\\b|agent|chat|prompt|model)",
+    "rule": "AI-07",
+    "kind": "repo_signal",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(\\b(langfuse|langsmith|helicone|openinference|arize|phoenix|opentelemetry|otel|otlp|traceloop)\\b|\\b(audit|log)\\w*.{0,40}(prompt|completion|tool_?call|model_?version)|llm_?(audit|trace)|ai_?audit)",
+    "absent_severity": "HIGH",
+    "confidence": "medium",
+    "message": "No tracing or audit logging of LLM calls found.",
+    "good_message": "LLM calls are traced/audited."
+  },
+  {
+    "id": "D-AI06-TOOLS",
+    "rule": "AI-06",
+    "kind": "guarded",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "llm",
+      "agent"
+    ],
+    "pattern": "(?i)((name|tool|function)['\\\"]?\\s*[:=]\\s*['\\\"](disburse\\w*|transfer\\w*|payout\\w*|refund\\w*|initiate_?payment|make_?payment|send_?money|(increase|update|change|set)_?(credit_)?limit|waive\\w*|write_?off\\w*|approve_?loan|sanction\\w*|close_?loan|block_?account|update_?kyc)['\\\"]|def\\s+(disburse\\w*|transfer_\\w+|payout\\w*|refund\\w*|initiate_payment|make_payment|send_money|increase_credit_limit|update_credit_limit|waive\\w*|write_?off\\w*|approve_loan|sanction_loan|close_loan)\\s*\\()",
+    "also": "(@tool\\b|@mcp\\.tool|bind_tools|StructuredTool|tools\\s*=\\s*\\[|tool_choice|AIFunction|KernelFunction|['\\\"]type['\\\"]\\s*:\\s*['\\\"]function['\\\"]|FunctionTool|function_declarations)",
+    "guard": "(?i)(human_?approval|require[sd]?_?approval|approval_?(required|gate|step|id)|maker_?checker|four_?eyes|human_?in_?the_?loop|\\bhitl\\b|interrupt\\(|interrupt_before|needs_?approval|await_?approval|pending_?approval|confirm_?with_?user)",
+    "confidence": "medium",
+    "message": "Agent tool can move money or change credit terms with no approval gate in the same file.",
+    "good_message": "High-impact agent tool sits behind an approval gate."
+  },
+  {
+    "id": "D-AI06-TOOLLIST",
+    "rule": "AI-06",
+    "kind": "guarded",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "llm",
+      "agent"
+    ],
+    "pattern": "['\\\"](\\w+_)?(disburse|transfer_funds|payout|refund|initiate_payment|make_payment|send_money|waive|write_?off|approve_loan|sanction_loan|close_loan|increase_credit_limit|update_credit_limit)\\w*['\\\"]",
+    "also": "(?i)(\\b\\w*tools?\\b\\s*[:=]\\s*\\[|tools/call|\\bmcp\\b|McpClient|tool_calls|toolCalls)",
+    "guard": "(?i)(confirm\\w*\\s*(dialog|step|card|before)|requires?[_\\- ]?(confirmation|approval)|human[_\\- ]?(approval|in[_\\- ]?the[_\\- ]?loop)|maker[_\\- ]?checker|four[_\\- ]?eyes|approval[_\\- ]?(gate|required|queue|step)|needs?[_\\- ]?approval|pending[_\\- ]?approval)",
+    "confidence": "medium",
+    "message": "Agent tool list includes money-moving or credit-changing tools with no approval or confirmation gate in the same file.",
+    "good_message": "Money-moving agent tools require a confirmation or approval step."
+  },
+  {
+    "id": "D-AI08-INJECT",
+    "rule": "AI-08",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)((system_?prompt|system_?message|['\\\"]role['\\\"]\\s*:\\s*['\\\"]system['\\\"]).{0,200}(\\{\\s*(user|input|query|message|question|customer|request)\\w*\\s*\\}|\\$\\{\\s*(user|input|query|message|question|req)\\w*|\\+\\s*(user|input|query|message|question)\\w*\\b|\\.format\\(\\s*(user|input|query|message)))",
+    "confidence": "low",
+    "message": "User input appears to be placed inside the system prompt."
+  },
+  {
+    "id": "D-AI09-NUMBERS",
+    "rule": "AI-09",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte)$|\\.(md|txt|ya?ml|json|j2|jinja|prompt)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(calculate|compute|work out|estimate|tell|quote|state)\\s+(the\\s+)?(customer'?s?\\s+|borrower'?s?\\s+|their\\s+)?(apr|annual percentage rate|interest rate|emi|processing fee|penal (charge|interest)|foreclosure (charge|fee))",
+    "confidence": "low",
+    "message": "Prompt asks the model to produce APR/EMI/fees. These must come from the system of record."
+  },
+  {
+    "id": "D-AI10-PROTECTED",
+    "rule": "AI-10",
+    "kind": "same_file",
+    "path": "\\.(py|ipynb|r|R|scala|sql)$",
+    "pattern": "(?i)['\\\"](gender|sex|religion|caste|community|marital_?status|ethnicity|disability)['\\\"]",
+    "also": "(?i)(\\.fit\\(|train_test_split|xgboost|lightgbm|catboost|sklearn|feature_?(cols|columns|list)|model\\.train)",
+    "confidence": "medium",
+    "message": "Protected attribute appears in a model training file. Fairness review needed."
+  },
+  {
+    "id": "D-AI12-PIN",
+    "rule": "AI-12",
+    "kind": "regex",
+    "path": "\\.(py|js|jsx|ts|tsx|mjs|cjs|java|kt|kts|cs|go|rb|php|dart|swift|scala|rs|vue|svelte|json|ya?ml|tf|tfvars|hcl|bicep|env|properties|toml|ini|conf|config|xml|sql|plist|gradle)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(model(_?name|_?id)?['\\\"]?\\s*[:=]\\s*['\\\"][\\w.\\-:/]*-latest['\\\"])",
+    "confidence": "high",
+    "message": "Unpinned model alias ('-latest')."
+  },
+  {
+    "id": "D-AI01-INV",
+    "rule": "AI-01",
+    "kind": "repo_signal",
+    "path": "\\.(ya?ml|json|md|csv)$",
+    "when": [
+      "llm"
+    ],
+    "pattern": "(?i)(ai[_\\-]?inventory|model[_\\-]?inventory|model[_\\-]?card|model_?registry|mlflow)",
+    "path_match": true,
+    "absent_severity": "MEDIUM",
+    "confidence": "medium",
+    "message": "No AI/model inventory or model card found in the repo.",
+    "good_message": "AI/model inventory present."
+  }
+]

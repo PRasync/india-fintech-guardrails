@@ -1,0 +1,21 @@
+name: New rule or area
+description: Propose a rule, or coverage for a new area (PA/PG, PPI, account aggregator, co-lending…)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The requirement, in one or two sentences
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source and paragraph
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: What it looks like in code (bad and good), if you know
+      render: text

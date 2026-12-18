@@ -1,0 +1,8 @@
+# Uses gitleaks' default rules. The scanner's own regex patterns (in rules.json)
+# describe secrets; they are not secrets, so that one file is allow-listed.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Detector patterns, not credentials"
+paths = ['''skills/india-fintech-guardrails/scripts/rules\.json''']

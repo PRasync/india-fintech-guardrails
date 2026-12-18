@@ -1,0 +1,27 @@
+name: False positive
+description: The scanner or the agent flagged something that is not an issue
+labels: [false-positive]
+body:
+  - type: input
+    id: detector
+    attributes:
+      label: Rule and detector
+      description: From the report or guardrails-findings.json, for example DL-02 / D-DL02-ANDROID
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: The flagged line (remove anything private)
+      render: text
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is not an issue
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      placeholder: "0.2.0"

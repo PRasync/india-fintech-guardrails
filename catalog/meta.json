@@ -1,0 +1,47 @@
+{
+  "catalog": "india-fintech-guardrails",
+  "version": "0.3.0",
+  "release_label": "beta",
+  "verified": "2026-12-12",
+  "prefix_order": [
+    "DL",
+    "DP",
+    "CY",
+    "AU",
+    "AI",
+    "NP"
+  ],
+  "area_files": {
+    "lending": "digital-lending.md",
+    "data": "data-privacy.md",
+    "cyber": "cyber-security.md",
+    "audit": "audit-logging.md",
+    "ai": "ai-models-agents.md",
+    "npci": "npci-upi.md"
+  },
+  "severity_order": [
+    "BLOCKER",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "INFO"
+  ],
+  "status_meaning": {
+    "binding": "In force. Directions, circulars or statute.",
+    "guidance": "RBI supervisory guidance. Expect examiners to check it.",
+    "voluntary": "Best practice published by RBI. Not mandatory.",
+    "upcoming": "Notified but not yet in force. See effective date.",
+    "watch": "Reported or proposed. Not yet issued."
+  },
+  "area_titles": {
+    "lending": "Digital lending",
+    "data": "Data and privacy",
+    "cyber": "Cyber security",
+    "audit": "Audit and logging",
+    "ai": "AI models and agents",
+    "npci": "NPCI and UPI"
+  },
+  "organization": "Prasanna R",
+  "github": "PRasync/india-fintech-guardrails",
+  "abstract": "Guardrails that make coding agents build and review Indian fintech software the way RBI expects. Rules from RBI directions and guidance, NPCI, the DPDP Act and Rules, CERT-In and UIDAI, each cited to the paragraph and labelled binding, guidance, voluntary, upcoming or watch. Covers digital lending, data and privacy, cyber security, audit logging, AI models and agents, and UPI."
+}

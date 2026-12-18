@@ -1,0 +1,47 @@
+name: security
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"   # weekly, Monday 08:47 IST
+permissions:
+  contents: read
+jobs:
+  secrets:
+    name: gitleaks (secrets in git history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  skill-scanner:
+    name: Cisco Skill Scanner (static + behavioral, strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cisco-ai-skill-scanner
+      - run: >
+          skill-scanner scan skills/india-fintech-guardrails
+          --use-behavioral --policy strict --fail-on-severity low --format summary
+
+  snyk-agent-scan:
+    name: Snyk Agent Scan (runs when SNYK_TOKEN is set)
+    runs-on: ubuntu-latest
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Scan the skill
+        if: env.SNYK_TOKEN != ''
+        run: uvx snyk-agent-scan@latest skills/india-fintech-guardrails --ci
+      - name: Skipped
+        if: env.SNYK_TOKEN == ''
+        run: echo "Add a SNYK_TOKEN repository secret to enable this job."

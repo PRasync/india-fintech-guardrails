@@ -1,0 +1,10 @@
+{
+  "entity_type": "nbfc",
+  "nbfc_layer": "ML",
+  "products": ["digital_lending"],
+  "uses_ai": true,
+  "ai_customer_facing": true,
+  "handles_aadhaar": false,
+  "regulated_entity_partner": null,
+  "notes": "entity_type: nbfc | bank | lsp | vendor. nbfc_layer: BL<500 | BL>=500 | ML | UL | TL. products: digital_lending, payments, upi_psp, aadhaar, ai."
+}
