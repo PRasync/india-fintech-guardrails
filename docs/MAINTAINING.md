@@ -15,7 +15,7 @@
 1. Set `version` (and `release_label`, or `null` after beta) in `catalog/meta.json`.
 2. In `CHANGELOG.md`, rename `## Unreleased` to `## <version> — <date>`.
 3. `python3 tools/build.py && python3 tools/check_skill.py && python3 -m unittest discover -s tests`
-4. Merge to `main`, then `git tag v<version> && git push origin v<version>`.
+4. Merge to `main`, then either push a tag (`git tag v<version> && git push origin v<version>`) or open Actions → release → Run workflow on `main`.
 5. The release workflow checks the tag matches, runs everything again, and publishes `india-fintech-guardrails.skill` and `AGENTS.md`. `npx skills` users get it with `npx skills update`; plugin users get it on their next marketplace update.
 
 ## Keep rules fresh

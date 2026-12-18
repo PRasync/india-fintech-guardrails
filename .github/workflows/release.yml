@@ -1,8 +1,10 @@
 name: release
-# Push a tag such as v0.3.0. The tag must match catalog/meta.json.
+# Push a tag such as v0.3.0, or run this workflow from the Actions tab on main.
+# The tag is always v + the version in catalog/meta.json.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,7 +19,10 @@ jobs:
       - name: Tag matches catalog version
         run: |
           v=$(python -c "import json;print(json.load(open('catalog/meta.json'))['version'])")
-          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match catalog version v$v"; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match catalog version v$v"; exit 1; }
+          fi
+          echo "TAG=v$v" >> "$GITHUB_ENV"
       - run: python tools/build.py --check
       - run: python tools/check_skill.py
       - run: python -m unittest discover -s tests -v
@@ -27,6 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           label=$(python -c "import json;print(json.load(open('catalog/meta.json')).get('release_label') or '')")
-          title="$GITHUB_REF_NAME${label:+ ($label)}"
-          gh release create "$GITHUB_REF_NAME" dist/india-fintech-guardrails.skill dist/AGENTS.md \
-            --title "$title" --notes-file dist/NOTES.md
+          title="$TAG${label:+ ($label)}"
+          gh release create "$TAG" dist/india-fintech-guardrails.skill dist/AGENTS.md \
+            --target "$GITHUB_SHA" --title "$title" --notes-file dist/NOTES.md
